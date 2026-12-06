@@ -2646,7 +2646,7 @@ var scrollEl=$("bd-scroll"),thumbs=$("bd-thumbs");
 
 function pad(n,w){n=String(n);while(n.length<w)n="0"+n;return n}
 function pimg(d,i){return BASE+d.slug+"/p-"+pad(i,d.pad)+".jpg"}
-function timg(d,i){return BASE+d.slug+"/t-"+pad(i,d.pad)+".jpg"}
+function timg(d,i){return pimg(d,i)}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 
 // library
