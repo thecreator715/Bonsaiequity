@@ -2787,3 +2787,244 @@ var m=/^#bonsai-documents(?:\/([\w-]+))?$/.exec(location.hash);
 if(m){var t0=setInterval(function(){if(document.querySelector("[data-bwd]")){clearInterval(t0);open(m[1]);}},300);setTimeout(function(){clearInterval(t0)},8000);}
 })();
 </script>
+<script>(function(){
+"use strict";
+if(window.__AB_LOADED__)return;window.__AB_LOADED__=true;
+var css=[
+"#ab-root{position:fixed;top:0;right:0;bottom:0;left:0;z-index:29;background:#000;color:#f5f5f7;display:none;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}",
+"@media(min-width:768px){#ab-root{left:256px}}",
+"#ab-root.ab-on{display:flex}",
+"#ab-nav{position:relative;z-index:3;flex-shrink:0;display:flex;align-items:center;gap:6px;height:48px;padding:0 20px;background:rgba(22,22,23,.78);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(255,255,255,.08);overflow-x:auto;scrollbar-width:none;white-space:nowrap}",
+"#ab-nav::-webkit-scrollbar{display:none}",
+"#ab-nav b{font-size:15px;font-weight:600;letter-spacing:-.01em;margin-right:auto;padding-right:18px;position:sticky;left:0}",
+"#ab-nav a{font-size:12px;color:rgba(245,245,247,.8);text-decoration:none;padding:6px 10px;border-radius:980px;cursor:pointer;transition:color .2s,background .2s}",
+"#ab-nav a:hover{color:#fff}#ab-nav a.on{color:#fff;background:rgba(255,255,255,.12)}",
+"#ab-nav a.cta{background:#34D399;color:#04130d;font-weight:600;margin-left:6px}",
+"#ab-sc{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;scroll-behavior:smooth;position:relative}",
+".ab-s{position:relative;padding:120px 22px;overflow:hidden}",
+".ab-w{max-width:1080px;margin:0 auto}",
+".ab-k{font-size:14px;font-weight:600;letter-spacing:.02em;color:#34D399;margin:0 0 14px}",
+".ab-h{font-size:clamp(34px,6.4vw,80px);line-height:1.04;letter-spacing:-.035em;font-weight:700;margin:0 0 24px}",
+".ab-h2{font-size:clamp(28px,4.6vw,56px);line-height:1.07;letter-spacing:-.03em;font-weight:700;margin:0 0 20px}",
+".ab-p{font-size:clamp(17px,2vw,24px);line-height:1.42;letter-spacing:-.01em;color:#a1a1a6;max-width:760px;margin:0}",
+".ab-g{background:linear-gradient(92deg,#6EE7B7,#34D399 35%,#2DD4BF 65%,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent}",
+".ab-l{background:#f5f5f7;color:#1d1d1f}.ab-l .ab-p{color:#6e6e73}.ab-l .ab-k{color:#0A7A55}",
+".ab-d2{background:#0a0a0b}",
+".ab-hero{min-height:calc(100vh - 48px);display:flex;align-items:center;text-align:center;padding-top:80px;background:radial-gradient(80% 60% at 50% 0%,rgba(52,211,153,.22),transparent 70%),#000}",
+".ab-hero .ab-h{font-size:clamp(46px,10vw,124px);letter-spacing:-.045em}",
+".ab-hero .ab-p{margin:0 auto 34px;text-align:center}",
+".ab-tag{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:13px;letter-spacing:.22em;color:#8fa099;margin-bottom:26px}",
+".ab-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}",
+".ab-b{display:inline-flex;align-items:center;font-size:17px;padding:12px 24px;border-radius:980px;background:#34D399;color:#04130d;font-weight:600;border:0;cursor:pointer;font-family:inherit;text-decoration:none;transition:transform .2s,background .2s}",
+".ab-b:hover{background:#6EE7B7;transform:scale(1.03)}",
+".ab-b.o{background:transparent;color:#34D399;border:1px solid #34D399}",
+".ab-b.o:hover{background:rgba(52,211,153,.12)}",
+".ab-bento{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:56px}",
+".ab-c{grid-column:span 4;background:#1d1d1f;border-radius:28px;padding:34px 30px;min-height:260px;display:flex;flex-direction:column;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.2,.7,.2,1),background .3s;text-align:left;border:0;color:inherit;font-family:inherit;width:100%}",
+".ab-c.w2{grid-column:span 6}.ab-c.w3{grid-column:span 8}.ab-c.w6{grid-column:span 12}.ab-c.w1{grid-column:span 4;min-height:200px}",
+".ab-c[data-go],.ab-c[data-act]{cursor:pointer}",
+".ab-c[data-go]:hover,.ab-c[data-act]:hover{transform:scale(1.015);background:#262628}",
+".ab-c:focus-visible{outline:2px solid #34D399;outline-offset:3px}",
+".ab-l .ab-c{background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.06)}.ab-l .ab-c[data-go]:hover,.ab-l .ab-c[data-act]:hover{background:#fbfbfd}",
+".ab-c small{font-size:12px;letter-spacing:.12em;color:#34D399;font-weight:600;text-transform:uppercase;margin-bottom:12px}",
+".ab-l .ab-c small{color:#0A7A55}",
+".ab-c h3{font-size:clamp(22px,2.6vw,32px);letter-spacing:-.025em;line-height:1.1;margin:0 0 12px;font-weight:700}",
+".ab-c p{font-size:16px;line-height:1.45;color:#a1a1a6;margin:0}",
+".ab-l .ab-c p{color:#6e6e73}",
+".ab-c .ab-go{margin-top:auto;padding-top:22px;font-size:15px;color:#34D399;font-weight:500}",
+".ab-l .ab-c .ab-go{color:#0A7A55}",
+".ab-c .ab-big{font-size:clamp(44px,6vw,84px);font-weight:700;letter-spacing:-.045em;line-height:1;margin-bottom:10px}",
+".ab-glow:before{content:'';position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,.28),transparent 70%)}",
+".ab-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:64px;text-align:center}",
+".ab-st b{display:block;font-size:clamp(38px,6vw,76px);letter-spacing:-.045em;font-weight:700;line-height:1}",
+".ab-st span{display:block;margin-top:10px;font-size:14px;color:#a1a1a6;line-height:1.35}",
+".ab-l .ab-st span{color:#6e6e73}",
+".ab-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}",
+".ab-chip{font-size:15px;font-weight:600;padding:10px 18px;border-radius:980px;background:#1d1d1f;border:1px solid rgba(255,255,255,.08);letter-spacing:.01em}",
+".ab-l .ab-chip{background:#fff;border-color:rgba(0,0,0,.08)}",
+".ab-chip.hl{background:#34D399;color:#04130d;border-color:#34D399}",
+".ab-tl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px}",
+".ab-tl>div{border-top:2px solid #34D399;padding-top:18px}",
+".ab-tl small{font-size:12px;letter-spacing:.14em;color:#34D399;font-weight:600}",
+".ab-tl h3{font-size:22px;letter-spacing:-.02em;margin:8px 0 8px}.ab-tl p{font-size:15px;color:#a1a1a6;line-height:1.45;margin:0}",
+".ab-list{margin:44px 0 0;padding:0;list-style:none;border-top:1px solid rgba(255,255,255,.12)}",
+".ab-list li{display:flex;gap:20px;justify-content:space-between;padding:18px 0;border-bottom:1px solid rgba(255,255,255,.12);font-size:18px;letter-spacing:-.01em}",
+".ab-list li span{color:#a1a1a6;font-size:16px;text-align:right}",
+".ab-l .ab-list,.ab-l .ab-list li{border-color:rgba(0,0,0,.12)}.ab-l .ab-list li span{color:#6e6e73}",
+".ab-foot{padding:48px 22px 90px;background:#000;border-top:1px solid rgba(255,255,255,.08);font-size:12px;line-height:1.6;color:#6e6e73}",
+".ab-foot .ab-w{display:flex;flex-direction:column;gap:12px}",
+".ab-rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}",
+".ab-rv.in{opacity:1;transform:none}",
+"@media(prefers-reduced-motion:reduce){.ab-rv{opacity:1;transform:none;transition:none}#ab-sc{scroll-behavior:auto}}",
+"@media(max-width:900px){.ab-c,.ab-c.w2,.ab-c.w3,.ab-c.w1{grid-column:span 12;min-height:0}.ab-stats{grid-template-columns:repeat(2,1fr)}.ab-tl{grid-template-columns:1fr 1fr}.ab-s{padding:84px 20px}}",
+"@media(max-width:520px){.ab-tl{grid-template-columns:1fr}.ab-list li{flex-direction:column;gap:4px}.ab-list li span{text-align:left}}"
+].join("\n");
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+function card(c){
+  var tag=c.go?' data-go="'+c.go+'" role="button" tabindex="0"':(c.act?' data-act="'+c.act+'" role="button" tabindex="0"':'');
+  return '<div class="ab-c ab-rv '+(c.cls||'')+(c.glow?' ab-glow':'')+'"'+tag+'>'+(c.k?'<small>'+c.k+'</small>':'')+(c.big?'<div class="ab-big ab-g">'+c.big+'</div>':'')+'<h3>'+c.h+'</h3><p>'+c.p+'</p>'+(c.cta?'<div class="ab-go">'+c.cta+' ›</div>':'')+'</div>';
+}
+function bento(a){return '<div class="ab-bento">'+a.map(card).join("")+'</div>'}
+function stat(n,l,suf){return '<div class="ab-st ab-rv"><b class="ab-g" data-n="'+n+'" data-s="'+(suf||"")+'">0</b><span>'+l+'</span></div>'}
+function list(a){return '<ul class="ab-list ab-rv">'+a.map(function(x){return '<li>'+x[0]+'<span>'+x[1]+'</span></li>'}).join("")+'</ul>'}
+
+var TOK=["BONSAI","LOVE","UNIONCOIN","DRIPPED","MAGIC","MINT","MAGICIAN","WIZARD","SHAMAN","USDM","POWER","POLYX","XLMX","SOLX","GLDX","SLVX","XBTC","REKT","GOLDPEPE","ROBIN","AIX","USDBX","JOY","SMILE"];
+
+var html=''+
+'<section class="ab-s ab-hero" id="ab-top"><div class="ab-w"><div class="ab-tag ab-rv"><span>DESIGN</span><span>BUILD</span><span>HOLD</span><span>LIVE</span></div>'+
+'<h1 class="ab-h ab-rv">Build it. Hold it.<br><span class="ab-g">Run it live.</span></h1>'+
+'<p class="ab-p ab-rv">BONSAI is a privately held company with two divisions: a design-and-build studio that makes client-owned systems, and a Finance &amp; Equity division that manages a portfolio of digital assets on the XRP Ledger.</p>'+
+'<div class="ab-btns ab-rv"><button class="ab-b" data-jump="platform">Explore the platform</button><button class="ab-b o" data-jump="studio">Build with us</button></div></div></section>'+
+
+'<section class="ab-s" id="ab-overview"><div class="ab-w"><p class="ab-k ab-rv">OVERVIEW</p><h2 class="ab-h ab-rv">One company.<br><span class="ab-g">Two ways to create value.</span></h2>'+
+'<p class="ab-p ab-rv">We design and ship real software for people and businesses, and we hold and grow a portfolio of digital assets on the XRP Ledger. Both sides run on live data, with no demo modes and no mock numbers.</p>'+
+'<div class="ab-stats">'+stat(30,"years of hands-on software and design experience","+")+stat(15,"years running Chroma Labs","+")+stat(10,"years building on the XRP Ledger","+")+stat(50,"XRPL applications shipped","+")+'</div>'+
+bento([
+ {cls:"w3 ab-glow",k:"Studio",h:"Design &amp; Build",p:"Websites, apps, AI agents, automations and on-chain systems that your company owns outright. BONSAI holds nothing that belongs to a client: not code, not credentials, not funds.",cta:"See what we build",act:"studio"},
+ {cls:"w1",k:"Division 02",h:"Finance &amp; Equity",p:"A portfolio of digital asset properties on the XRPL, backed by AMM pools.",cta:"See the portfolio",act:"portfolio"},
+ {cls:"w2",k:"Pricing",h:"Based on your true budget",p:"No fixed rate card. Tell us the monthly amount that works and we scope what fits, in phases. We accept monthly payments.",cta:"How pricing works",act:"pricing"},
+ {cls:"w2",k:"Library",h:"19 documents, 227 pages",p:"Reports, white papers, dossiers, memoranda and letters, readable page by page right here.",cta:"Open Bonsai Documents",go:"@docs"}
+])+'</div></section>'+
+
+'<section class="ab-s ab-l" id="ab-platform"><div class="ab-w"><p class="ab-k ab-rv">THE PLATFORM</p><h2 class="ab-h ab-rv">Already built.<br>Already running.</h2>'+
+'<p class="ab-p ab-rv">Every page in this app is a live product on XRPL mainnet. Pick one and jump straight in.</p>'+
+bento([
+ {cls:"w3",k:"Asset Tracker",h:"Dashboard",p:"Live market cap, TVL, volume and pool data for the BONSAI token family on XRPL mainnet.",cta:"Open Dashboard",go:"Dashboard"},
+ {cls:"w1",k:"Wallet",h:"Wallets",p:"Connect and manage your XRPL wallets.",cta:"Open",go:"Wallets"},
+ {cls:"w2",k:"Trade",h:"Swap",p:"Non-custodial swaps through XRPL AMM pools and the order book.",cta:"Open Swap",go:"Swap"},
+ {cls:"w2",k:"Liquidity",h:"Pools",p:"Explore AMM pools, depth, fees and activity across the token family.",cta:"Open Pools",go:"Pools"},
+ {cls:"w2",k:"Automation",h:"Bonsai Bot",p:"Automated trading and liquidity engine with slippage guards, cooldown protection and batch swaps.",cta:"Open Bonsai Bot",go:"Bonsai Bot"},
+ {cls:"w2",k:"Leverage",h:"Bonsai Futures",p:"Futures-style positions on the platform.",cta:"Open Futures",go:"Bonsai Futures"},
+ {cls:"w2",k:"Custody",h:"Vault",p:"Hold and secure your assets.",cta:"Open Vault",go:"Vault"},
+ {cls:"w2",k:"Earn",h:"Rewards",p:"Rewards across the BONSAI token family.",cta:"Open Rewards",go:"Rewards"},
+ {cls:"w6 ab-glow",k:"Stable asset",h:"USDX Treasury",p:"A $1.00 target token backed by burned BONSAI, with pools and a re-peg keeper. Supply is tracked live from the issuer and receiver wallets.",cta:"Open USDX",go:"USDX"}
+])+'</div></section>'+
+
+'<section class="ab-s" id="ab-studio"><div class="ab-w"><p class="ab-k ab-rv">THE STUDIO</p><h2 class="ab-h ab-rv">Every style of website and app.<br><span class="ab-g">Literally anything your company needs.</span></h2>'+
+'<p class="ab-p ab-rv">One team covers design, software, AI and on-chain work, for a one-person shop or a corporate department. Everything you receive is yours.</p>'+
+bento([
+ {k:"Finance &amp; blockchain",h:"On-chain systems",p:"Tokens, wallets, DEX and swap tools, trading and liquidity bots, treasuries, bridges, NFT minting and private chains."},
+ {k:"AI &amp; automation",h:"Agents that work",p:"Chat and phone agents that know your business, workflow automation, lead scoring and approval pipelines."},
+ {k:"Software &amp; tools",h:"Internal tools",p:"Admin panels, operator consoles, reporting, dashboards on live data and installable desktop and tablet apps."},
+ {cls:"w2",k:"Websites &amp; apps",h:"Sites, stores &amp; portals",p:"Brand and marketing sites, online stores, booking and ordering, customer portals, web apps and SaaS, marketplaces and communities."},
+ {cls:"w2",k:"Beyond screens",h:"Brand &amp; media",p:"Logos and packaging, menus and signage, investor decks and PDF suites, books, audio, video and social content. If your company needs it, we make it."}
+])+
+'<div class="ab-chips ab-rv"><span class="ab-chip hl">Clean corporate</span><span class="ab-chip">Dark fintech</span><span class="ab-chip">Luxury editorial</span><span class="ab-chip">Apple-style minimal</span><span class="ab-chip">Playful &amp; bold</span><span class="ab-chip">Neon cyber</span><span class="ab-chip">Voxel &amp; pixel</span><span class="ab-chip">Warm hospitality</span></div>'+
+'<div class="ab-btns ab-rv" style="margin-top:44px;justify-content:flex-start"><button class="ab-b" data-go="@bw">Read the brochure</button></div></div></section>'+
+
+'<section class="ab-s ab-l" id="ab-who"><div class="ab-w"><p class="ab-k ab-rv">FOR EVERY BUSINESS</p><h2 class="ab-h ab-rv">Small shop to<br>financial institution.</h2>'+
+'<p class="ab-p ab-rv">The same path for everyone: share a budget, fit the scope, ship in phases, invoice monthly. Only the scope and the figure change.</p>'+
+bento([
+ {k:"Small business",h:"Get found, get paid",p:"Websites, online ordering, booking, a smart assistant that answers customers, and simple tools that save hours every week."},
+ {k:"Mid-market &amp; corporate",h:"Systems that scale",p:"Portals, dashboards, automation, AI agents and internal tools, built around how your teams already work."},
+ {k:"Financial sector",h:"Built on the ledger",p:"Tokens, treasuries, trading and liquidity engines, wallets and reporting on the XRP Ledger, with live data and full control kept by the client."}
+])+'</div></section>'+
+
+'<section class="ab-s" id="ab-portfolio"><div class="ab-w"><p class="ab-k ab-rv">FINANCE &amp; EQUITY</p><h2 class="ab-h ab-rv">A portfolio of<br><span class="ab-g">digital asset properties.</span></h2>'+
+'<p class="ab-p ab-rv">BONSAI holds token estates on the XRP Ledger. The BONSAI token is backed through AMM pools, with USDM as its primary and initial backing, and more pools layered on top as it scales.</p>'+
+'<div class="ab-stats">'+stat(24,"tokens in the BONSAI portfolio register","")+stat(4,"completed asset absorptions","")+stat(13,"tokens in the ecosystem dashboard","")+stat(1,"mission: value that moves","")+'</div>'+
+'<div class="ab-chips ab-rv">'+TOK.map(function(t,i){return '<span class="ab-chip'+(i===0?' hl':'')+'">'+t+'</span>'}).join("")+'</div>'+
+bento([
+ {cls:"w2",k:"Absorptions",h:"MAGICMINT · AIX · ALPHA LLM · LOVECOIN NETWORK",p:"Four properties fully absorbed into the BONSAI portfolio, each documented in a dedicated memorandum and community letter."},
+ {cls:"w2",k:"Backing",h:"AMM pool architecture",p:"The Absorption &amp; Backing Report explains what BONSAI holds and what stands behind the token, with every figure published live.",cta:"Read the report",go:"@docs/absorption-backing-report"}
+])+'</div></section>'+
+
+'<section class="ab-s ab-d2" id="ab-luma"><div class="ab-w"><p class="ab-k ab-rv">LUMA NETWORK</p><h2 class="ab-h ab-rv">Our own chain.<br><span class="ab-g">A product by BONSAI.</span></h2>'+
+'<p class="ab-p ab-rv">LUMA is an XRPL-protocol network that runs Testnet and Mainnet side by side, with ledgers closing every 3 to 5 seconds, minimal fees, and a bridge to the XRP Ledger.</p>'+
+bento([
+ {k:"Wallet",h:"Starsky",p:"Send, receive, swap, earn rewards and use a social tab, for XRPL and LUMA."},
+ {k:"Bridge",h:"XRPL ⇄ LUMA",p:"Move supported assets between the XRP Ledger and LUMA."},
+ {k:"Roadmap",h:"Chain Builder",p:"Private networks for clients, run as a monthly service. Timelines are not guaranteed."}
+])+'</div></section>'+
+
+'<section class="ab-s ab-l" id="ab-library"><div class="ab-w"><p class="ab-k ab-rv">THE LIBRARY</p><h2 class="ab-h ab-rv">Read everything.<br>Page by page.</h2>'+
+'<p class="ab-p ab-rv">White papers, dossiers, reports, proposals, memoranda and community letters, in a built-in viewer with downloads.</p>'+
+list([["Corporate Introduction","Company"],["Absorption &amp; Backing Report","Company"],["Roadmap Q4 2026","Company"],["Rate Card","Company"],["USDM Proposal · USDX Treasury Dossier · Token OTC Offering","Tokens &amp; Finance"],["BONSAI DEX · AIX Alpha v2.0 · AIX Alpha v3.0","Platforms"],["MagicMint Whitepaper v2.0 · Genesis Printer Offering","MagicMint"],["Community Letters and Acquisition Memoranda","MAGICMINT · AIX · LOVECOIN NETWORK"]])+
+'<div class="ab-btns ab-rv" style="margin-top:44px;justify-content:flex-start"><button class="ab-b" data-go="@docs">Open Bonsai Documents</button><button class="ab-b o" data-go="@bw">Build With Bonsai brochure</button></div></div></section>'+
+
+'<section class="ab-s" id="ab-roadmap"><div class="ab-w"><p class="ab-k ab-rv">ROADMAP</p><h2 class="ab-h ab-rv">Q4 2026 and beyond.</h2>'+
+'<div class="ab-tl ab-rv"><div><small>SEPTEMBER</small><h3>Announcements</h3><p>The BONSAI structure, absorptions and portfolio, made public.</p></div><div><small>OCTOBER</small><h3>Website drops</h3><p>The BONSAI website and studio go live.</p></div><div><small>NOVEMBER</small><h3>Bot, Balancer &amp; Rewards</h3><p>Bonsai Bot, the pool balancer and rewards.</p></div><div><small>DECEMBER</small><h3>To be announced</h3><p>Details coming soon.</p></div></div>'+
+'<div class="ab-btns ab-rv" style="margin-top:44px;justify-content:flex-start"><button class="ab-b o" data-go="@docs/roadmap-q4-2026">Read the full roadmap</button></div></div></section>'+
+
+'<section class="ab-s ab-l" id="ab-pricing"><div class="ab-w"><p class="ab-k ab-rv">PRICING &amp; PAYMENT</p><h2 class="ab-h ab-rv">Priced to your real budget.<br>Paid monthly.</h2>'+
+'<p class="ab-p ab-rv">We do not publish a one-size rate card, because no two businesses have the same budget. Tell us what you can spend each month and we scope what fits, in phases, so something useful ships early.</p>'+
+'<div class="ab-tl ab-rv" style="--c:1"><div><small>01</small><h3>Budget talk</h3><p>You share the monthly amount that works.</p></div><div><small>02</small><h3>Fit scope</h3><p>We shape the build to that figure and rank features by value.</p></div><div><small>03</small><h3>Phase</h3><p>Work ships in stages you can use before the next starts.</p></div><div><small>04</small><h3>Invoice</h3><p>One clear invoice a month, agreed in writing up front.</p></div></div>'+
+bento([
+ {k:"Build",h:"Project, spread monthly",p:"A website, app, bot, token or platform delivered in phases, with the cost spread across monthly payments."},
+ {k:"Operate",h:"Hosting &amp; support",p:"Hosting, monitoring, updates and support after launch for one monthly fee."},
+ {k:"Platform service",h:"Ongoing services",p:"Services we run for you, such as a private chain, billed monthly by invoice."}
+])+'</div></section>'+
+
+'<section class="ab-s ab-d2" id="ab-contact" style="text-align:center"><div class="ab-w"><p class="ab-k ab-rv">LET\'S TALK</p><h2 class="ab-h ab-rv">Bring one problem.<br><span class="ab-g">Leave with a plan.</span></h2>'+
+'<p class="ab-p ab-rv" style="margin:0 auto 34px">bonsaiequity.com · Las Vegas, Nevada</p>'+
+'<div class="ab-btns ab-rv"><a class="ab-b" href="https://x.com/BonsaiXRPL" target="_blank" rel="noopener">Follow @BonsaiXRPL on X</a><a class="ab-b o" href="https://discord.gg/kd3WGhqSzv" target="_blank" rel="noopener">Join the Discord</a></div></div></section>'+
+
+'<div class="ab-foot"><div class="ab-w"><div>BONSAI · Finance &amp; Equity. Founded and led by Christopher Bradley. A privately held company operating through Chroma Labs, Las Vegas, Nevada.</div><div>Products and features described are as of December 2026. Digital assets carry risk and nothing here is investment advice. Some items are in development and may change.</div></div></div>';
+
+var root=document.createElement("div");root.id="ab-root";root.setAttribute("role","region");root.setAttribute("aria-label","About BONSAI");
+var NAV=[["overview","Overview"],["platform","Platform"],["studio","Studio"],["who","Who we serve"],["portfolio","Portfolio"],["luma","LUMA"],["library","Library"],["roadmap","Roadmap"],["pricing","Pricing"]];
+root.innerHTML='<nav id="ab-nav" aria-label="About sections"><b>BONSAI</b>'+NAV.map(function(n){return '<a data-jump="'+n[0]+'">'+n[1]+'</a>'}).join("")+'<a class="cta" data-jump="contact">Contact</a></nav><div id="ab-sc">'+html+'</div>';
+document.body.appendChild(root);
+var sc=document.getElementById("ab-sc");
+
+function jump(id){var el=document.getElementById(id==="top"?"ab-top":"ab-"+id);if(el)sc.scrollTo({top:el.offsetTop-0});}
+function clickNav(txt){
+  var done=false;
+  document.querySelectorAll("aside nav button").forEach(function(b){if(!done&&b.textContent.replace(/\s+/g," ").trim()===txt){done=true;b.click();}});
+  return done;
+}
+function go(t){
+  if(t==="@docs"||t.indexOf("@docs/")===0){close();var d=document.querySelector("[data-bwd]");if(d){d.click();var slug=t.split("/")[1];if(slug)openDocBySlug(slug);}return;}
+  if(t==="@bw"){close();var b=document.querySelector("[data-bw]");if(b)b.click();return;}
+  close();clickNav(t);
+}
+function openDocBySlug(slug){
+  // find the library card by title using manifest embedded in the viewer cards: click matching card
+  var map={"absorption-backing-report":"Absorption & Backing Report","roadmap-q4-2026":"Roadmap Q4 2026"};
+  var title=map[slug];if(!title)return;
+  setTimeout(function(){document.querySelectorAll("#bd-root .bd-card").forEach(function(c){if(c.textContent.indexOf(title)===0)c.click();});},120);
+}
+root.addEventListener("click",function(e){
+  var j=e.target.closest("[data-jump]");if(j){e.preventDefault();jump(j.getAttribute("data-jump"));return;}
+  var g=e.target.closest("[data-go]");if(g){go(g.getAttribute("data-go"));return;}
+  var a=e.target.closest("[data-act]");if(a){jump(a.getAttribute("data-act"));}
+});
+root.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".ab-c[role=button]")){e.preventDefault();e.target.click();}});
+
+// reveal + counters + nav highlight
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);
+  var n=en.target.querySelector&&en.target.querySelector("[data-n]");if(n)count(n);}})},{root:sc,threshold:.12});
+function count(el){var to=+el.getAttribute("data-n"),suf=el.getAttribute("data-s")||"",t0=null;
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=to+suf;return;}
+  function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/1400),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f);}requestAnimationFrame(f);}
+function arm(){root.querySelectorAll(".ab-rv").forEach(function(el){io.observe(el)});}
+var links=root.querySelectorAll("#ab-nav a[data-jump]");
+sc.addEventListener("scroll",function(){
+  var cur="";NAV.concat([["contact"]]).forEach(function(n){var el=document.getElementById("ab-"+n[0]);if(el&&el.offsetTop-sc.clientHeight*.35<=sc.scrollTop)cur=n[0];});
+  links.forEach(function(a){a.classList.toggle("on",a.getAttribute("data-jump")===cur)});
+},{passive:true});
+
+function open(){
+  var o=document.getElementById("bw-root");if(o)o.classList.remove("bw-on");var o2=document.getElementById("bd-root");if(o2)o2.classList.remove("bd-on");
+  document.body.classList.remove("bw-open","bd-open");
+  root.classList.add("ab-on");sc.scrollTop=0;arm();
+}
+function close(){root.classList.remove("ab-on");}
+function hook(){
+  document.querySelectorAll("aside nav button").forEach(function(b){
+    if(b.__abHooked)return;if(!/^\s*About\s*$/.test(b.textContent))return;
+    b.__abHooked=true;b.addEventListener("click",function(){open();});
+  });
+}
+new MutationObserver(hook).observe(document.body,{childList:true,subtree:true});hook();
+// every other nav button closes the About overlay
+document.addEventListener("click",function(e){
+  var btn=e.target&&e.target.closest?e.target.closest("button"):null;
+  if(!btn||!root.classList.contains("ab-on"))return;
+  if(btn.closest("aside,nav")&&!/^\s*About\s*$/.test(btn.textContent)&&!btn.closest("#ab-root"))close();
+},true);
+// open on load when About is the active nav item or hash asks
+if(location.hash==="#about"){var t0=setInterval(function(){if(document.querySelector("aside nav button")){clearInterval(t0);open();}},300);setTimeout(function(){clearInterval(t0)},8000);}
+})();
+</script>
