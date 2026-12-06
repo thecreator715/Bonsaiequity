@@ -1,4 +1,5 @@
 <!doctype html><html><head><script>(function(){
+var EMB=/[?&]embed=1/.test(location.search);window.__EMB=EMB;if(EMB){var st=document.createElement("style");st.textContent="aside,.net-sw{display:none!important}main{margin-left:0!important;padding-left:24px!important;padding-right:24px!important;padding-top:20px!important}body{overflow:hidden!important}#ab-root,#ln-root,#bw-root,#bd-root{display:none!important}";(document.head||document.documentElement).appendChild(st)}
 var NET="xrpl";try{NET=localStorage.getItem("bonsai_net")==="luma"?"luma":"xrpl"}catch(e){}
 try{if(/[?&]net=luma/.test(location.search))NET="luma";else if(/[?&]net=xrpl/.test(location.search))NET="xrpl"}catch(e){}
 var NODES=["wss://luma-node.aixalpha.workers.dev","wss://node.starsky-luma.org","wss://node.lumanetwork.org"];
@@ -2878,7 +2879,17 @@ var cn=n.childNodes;if(cn.length>=2&&cn.length<=4){var all=true,j="";for(var i=0
 for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
 var MINTED={BONSAI:1,LOVE:1,AIX:1,UNION:1,UNIONCOIN:1,LUMA:1,USD:1};
 function badge(){var rows=document.querySelectorAll("tbody tr");for(var i=0;i<rows.length;i++){var td=rows[i].children[0];if(!td)continue;var p=td.querySelector("p.font-semibold");if(!p||!p.parentNode)continue;var has=p.parentNode.querySelector(".lm-nm");var nm=p.textContent.trim().toUpperCase();if(MINTED[nm]){if(has)has.remove();continue}if(has)continue;var s=document.createElement("span");s.className="lm-nm";s.textContent="Not minted on LUMA yet";s.style.cssText="font-size:8px;padding:1px 6px;border-radius:4px;border:1px solid #6b5a1f;background:rgba(245,158,11,.1);color:#f5b042;font-family:ui-monospace,monospace;font-weight:700;letter-spacing:.04em;text-transform:uppercase";p.parentNode.appendChild(s)}}
-var q=false;function sched(){if(!q){q=true;setTimeout(run,60)}}function run(){q=false;if(document.body){walk(document.body);try{badge()}catch(e){}}}
+var NMRE=/^(DRIPPED|USDM|GOLDPEPE|MINT|MAGIC|SHAMAN|MAGICIAN|WIZARD|GLDX|SLVX|XRPX|AIR|USDX)$/;
+function tok(t){return String(t||"").replace(/\s+/g," ").trim().replace(/^LP-/,"").replace(/-LUMA$/,"").replace(/\s*\/\s*LUMA$/,"").replace(/^LUMA\s*\/\s*/,"").replace(/ Only$/,"").trim().toUpperCase()}
+function nm(t){return NMRE.test(tok(t))}
+function hide(el){if(el&&el.style.display!=="none"){el.style.display="none";el.setAttribute("data-lmh","1")}}
+function pools(){var m=document.querySelector("main")||document.body;
+m.querySelectorAll("option").forEach(function(o){if(nm(o.textContent)){o.hidden=true;o.disabled=true}});
+m.querySelectorAll("div.grid > div.bg-\\[\\#070F0C\\]").forEach(function(c){var s=c.querySelector("span.font-extrabold.text-white");if(s&&nm(s.textContent))hide(c)});
+m.querySelectorAll("div.rounded-xl.border").forEach(function(c){var s=c.querySelector(":scope span.font-bold.text-white.text-xs");if(s&&c.className.indexOf("p-3.5")>=0&&nm(s.textContent))hide(c)});
+m.querySelectorAll("button span.truncate").forEach(function(s){if(nm(s.textContent))hide(s.closest("button"))});
+m.querySelectorAll("span.text-white.font-bold.block").forEach(function(s){if(/\/\s*LUMA$/.test(s.textContent.trim())&&nm(s.textContent))hide(s.closest("div.flex"))});}
+var q=false;function sched(){if(!q){q=true;setTimeout(run,60)}}function run(){q=false;if(document.body){walk(document.body);try{badge();pools()}catch(e){}}}
 new MutationObserver(function(){if(!q){q=true;setTimeout(run,60)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 document.title=fix(document.title);run();
 })();
@@ -2961,7 +2972,7 @@ window.__ldOpen=open;
 </script>
 <script>(function(){
 "use strict";
-if(window.__AB_LOADED__)return;window.__AB_LOADED__=true;
+if(window.__AB_LOADED__||window.__EMB)return;window.__AB_LOADED__=true;
 var css=[
 ".abr{position:fixed;top:0;right:0;bottom:0;left:0;z-index:29;background:transparent;color:#f5f5f7;display:none;flex-direction:column;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}",
 "@media(min-width:768px){.abr{left:256px}}",
@@ -2982,7 +2993,8 @@ var css=[
 ".ab-g{background:linear-gradient(92deg,#6EE7B7,#34D399 35%,#2DD4BF 65%,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent}",
 ".ab-l{background:#f5f5f7;color:#1d1d1f}.ab-l .ab-p{color:#6e6e73}.ab-l .ab-k{color:#0A7A55}",
 ".ab-d2{background:#0a0a0b}",
-".ab-hero{min-height:calc(100vh - 48px);display:block;text-align:center;padding-top:380px;background:linear-gradient(180deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.4) 150px,rgba(0,0,0,.9) 300px,#000 390px),radial-gradient(80% 50% at 50% 0%,rgba(52,211,153,.14),transparent 70%)}",
+".ab-hero{min-height:calc(100vh - 48px);display:block;text-align:center;padding-top:110px;background:radial-gradient(80% 50% at 50% 0%,rgba(52,211,153,.18),transparent 70%),#000}",
+".ab-shot{position:relative;max-width:1080px;margin:0 auto 64px;border:1px solid #1C362E;border-radius:14px;background:#050B09;overflow:hidden;box-shadow:0 30px 90px rgba(52,211,153,.14),0 0 0 1px rgba(255,255,255,.03)}.ab-shot-bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#0A1411;border-bottom:1px solid #12241F;font:11px ui-monospace,monospace;color:#5C7770}.ab-shot-bar i{width:9px;height:9px;border-radius:50%;background:#1C362E;display:block}.ab-shot-vp{position:relative;width:100%;overflow:hidden;background:#050B09}.ab-shot-vp iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}.ab-shot-vp:after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,#000 100%);pointer-events:none}",
 ".ab-hero.solid{background:radial-gradient(80% 60% at 50% 0%,rgba(52,211,153,.22),transparent 70%),#000;padding-top:120px}",
 ".ab-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#a1a1a6;word-break:break-all}",
 ".ab-tb{margin-top:44px;font-size:16px}.ab-tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px;padding:16px 8px;border-bottom:1px solid rgba(255,255,255,.12);align-items:start}.ab-tr.h{font-size:12px;letter-spacing:.12em;color:#34D399;font-weight:600;text-transform:uppercase;border-bottom-color:rgba(255,255,255,.22)}.ab-tr>div:first-child{font-weight:600}.ab-l .ab-tr{border-bottom-color:rgba(0,0,0,.12)}.ab-l .ab-tr.h{color:#0a7a55;border-bottom-color:rgba(0,0,0,.25)}.ab-tr .ab-mono{word-break:break-all}",
@@ -3036,7 +3048,7 @@ var css=[
 "body.ab-open aside nav button[data-ab]{background:rgba(16,185,129,.1)!important;border-color:rgba(16,185,129,.2)!important;color:#34d399!important}",
 "@media(prefers-reduced-motion:reduce){.ab-rv{opacity:1;transform:none;transition:none}.ab-sc{scroll-behavior:auto}}",
 "@media(max-width:900px){.ab-c,.ab-c.w2,.ab-c.w3,.ab-c.w1{grid-column:span 12;min-height:0}.ab-stats{grid-template-columns:repeat(2,1fr)}.ab-tl{grid-template-columns:1fr 1fr}.ab-s{padding:84px 20px}}",
-"@media(max-width:767px){.ab-hero:not(.solid){padding-top:330px;background:linear-gradient(180deg,rgba(0,0,0,.1) 0,rgba(0,0,0,.3) 150px,#000 320px),radial-gradient(80% 50% at 50% 0%,rgba(52,211,153,.14),transparent 70%)}.ab-tr{display:block;padding:14px 4px}.ab-tr.h{display:none}.ab-tr>div{display:flex;justify-content:space-between;gap:16px;padding:3px 0}.ab-tr>div:first-child{font-size:17px;padding-bottom:6px}.ab-tr>div[data-l]:before{content:attr(data-l);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8e8e93;flex:none;padding-top:2px}.ab-tr>div[data-l]{text-align:right}}",
+"@media(max-width:767px){.ab-hero:not(.solid){padding-top:84px}.ab-tr{display:block;padding:14px 4px}.ab-tr.h{display:none}.ab-tr>div{display:flex;justify-content:space-between;gap:16px;padding:3px 0}.ab-tr>div:first-child{font-size:17px;padding-bottom:6px}.ab-tr>div[data-l]:before{content:attr(data-l);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8e8e93;flex:none;padding-top:2px}.ab-tr>div[data-l]{text-align:right}}",
 "@media(max-width:520px){.ab-tl{grid-template-columns:1fr}.ab-list li{flex-direction:column;gap:4px}.ab-list li span{text-align:left}}"
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -3052,7 +3064,9 @@ function list(a){return '<ul class="ab-list ab-rv">'+a.map(function(x){return '<
 var TOK=["BONSAI","LOVE","UNIONCOIN","DRIPPED","MAGIC","MINT","MAGICIAN","WIZARD","SHAMAN","USDM","POWER","POLYX","XLMX","SOLX","GLDX","SLVX","XBTC","REKT","GOLDPEPE","ROBIN","AIX","USDBX","JOY","SMILE"];
 
 var html=''+
-'<section class="ab-s ab-hero" id="ab-top"><div class="ab-w"><div class="ab-tag ab-rv"><span>DESIGN</span><span>BUILD</span><span>HOLD</span><span>LIVE</span></div>'+
+'<section class="ab-s ab-hero" id="ab-top"><div class="ab-w">'+
+'<div class="ab-shot ab-rv" id="ab-shot"><div class="ab-shot-bar"><i></i><i></i><i></i><span style="margin-left:8px">bonsai · live dashboard</span></div><div class="ab-shot-vp" id="ab-shot-vp"></div></div>'+
+'<div class="ab-tag ab-rv"><span>DESIGN</span><span>BUILD</span><span>HOLD</span><span>LIVE</span></div>'+
 '<h1 class="ab-h ab-rv">Build it. Hold it.<br><span class="ab-g">Run it live.</span></h1>'+
 '<p class="ab-p ab-rv">BONSAI is a privately held company with two divisions: a design-and-build studio that makes client-owned systems, and a Finance &amp; Equity division that manages a portfolio of digital assets on the XRP Ledger and LUMA Network.</p>'+
 '<div class="ab-btns ab-rv"><button class="ab-b" data-jump="platform">Explore the platform</button><button class="ab-b o" data-jump="studio">Build with us</button></div></div></section>'+
@@ -3284,7 +3298,8 @@ var LUMAP=mk({id:"ln-root",prefix:"ln",attr:"data-ln",label:"LUMA Network",title
   last:"contact",cta:'<a class="cta" href="https://lumanetwork.org" target="_blank" rel="noopener">lumanetwork.org ↗</a>',html:LN});
 
 var ICON='<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-[#5C7770]" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>';
-function hook(){
+function mountShot(){var vp=document.getElementById("ab-shot-vp");if(!vp||vp.firstChild)return;var u=location.href.split("#")[0];u+=(u.indexOf("?")>=0?"&":"?")+"embed=1";var f=document.createElement("iframe");f.src=u;f.setAttribute("tabindex","-1");f.setAttribute("aria-hidden","true");f.title="Live dashboard";vp.appendChild(f);function fit(){var w=vp.clientWidth||1000,s=w/1280;f.style.transform="scale("+s+")";vp.style.height=Math.round(800*s)+"px"}fit();window.addEventListener("resize",fit);setTimeout(fit,300)}
+function hook(){mountShot();
   document.querySelectorAll("aside nav button").forEach(function(b){
     if(!b.__abHooked&&/^\s*About\s*$/.test(b.textContent)){b.__abHooked=true;b.setAttribute("data-ab","1");b.addEventListener("click",function(){setTimeout(function(){ABOUT.open()},0)});}
   });
