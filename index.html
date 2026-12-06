@@ -2876,7 +2876,9 @@ function walk(n){if(n.nodeType===3){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TE
 if(n.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.nodeName)||n.id==="net-sw"||n.id==="ab-root"||n.id==="ln-root"||n.id==="bd-root"||n.id==="bw-root"||n.id==="br-root")return;
 var cn=n.childNodes;if(cn.length>=2&&cn.length<=4){var all=true,j="";for(var i=0;i<cn.length;i++){if(cn[i].nodeType!==3){all=false;break}j+=cn[i].nodeValue}if(all&&SH[j]){cn[0].nodeValue=SH[j];for(var m=1;m<cn.length;m++)cn[m].nodeValue="";return}}
 for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
-var q=false;function sched(){if(!q){q=true;setTimeout(run,60)}}function run(){q=false;if(document.body)walk(document.body)}
+var MINTED={BONSAI:1,LOVE:1,AIX:1,UNION:1,UNIONCOIN:1,LUMA:1,USD:1};
+function badge(){var rows=document.querySelectorAll("tbody tr");for(var i=0;i<rows.length;i++){var td=rows[i].children[0];if(!td)continue;var p=td.querySelector("p.font-semibold");if(!p||!p.parentNode)continue;var has=p.parentNode.querySelector(".lm-nm");var nm=p.textContent.trim().toUpperCase();if(MINTED[nm]){if(has)has.remove();continue}if(has)continue;var s=document.createElement("span");s.className="lm-nm";s.textContent="Not minted on LUMA yet";s.style.cssText="font-size:8px;padding:1px 6px;border-radius:4px;border:1px solid #6b5a1f;background:rgba(245,158,11,.1);color:#f5b042;font-family:ui-monospace,monospace;font-weight:700;letter-spacing:.04em;text-transform:uppercase";p.parentNode.appendChild(s)}}
+var q=false;function sched(){if(!q){q=true;setTimeout(run,60)}}function run(){q=false;if(document.body){walk(document.body);try{badge()}catch(e){}}}
 new MutationObserver(function(){if(!q){q=true;setTimeout(run,60)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
 document.title=fix(document.title);run();
 })();
