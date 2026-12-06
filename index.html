@@ -1,9 +1,9 @@
 <!doctype html><html><head><script>(function(){
 var NET="xrpl";try{NET=localStorage.getItem("bonsai_net")==="luma"?"luma":"xrpl"}catch(e){}
 try{if(/[?&]net=luma/.test(location.search))NET="luma";else if(/[?&]net=xrpl/.test(location.search))NET="xrpl"}catch(e){}
-var NODES=["wss://node.starsky-luma.org","wss://luma-node.aixalpha.workers.dev"];
+var NODES=["wss://luma-node.aixalpha.workers.dev","wss://node.starsky-luma.org","wss://node.lumanetwork.org"];
 try{var o=localStorage.getItem("bonsai_luma_node");if(o)NODES=[o]}catch(e){}
-window.__BONSAI_NET=NET;window.__LUMA_NODES=NODES;
+window.__RawWS=window.WebSocket;window.__BONSAI_NET=NET;window.__LUMA_NODES=NODES;
 // XRPL address <-> LUMA ledger account (same 20-byte ID, shown as r-address by the node)
 window.__LUMA_MAP=[["r3TWS5XpLUTSA2zeXzRZoQshzc26CwjUyu","rQf1oGMAWkAfCpGmiVkVEri4NgdPzn8FdF"],["rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De","rBKJCkudAAxM4YuP1rs6FqtK9GwzQv8epC"]];
 // currency codes: XRPL name -> LUMA name (native coin is LUMA in requests; RLUSD bridges 1:1 with USD)
@@ -2836,7 +2836,7 @@ if(m){var t0=setInterval(function(){if(document.querySelector("[data-bwd]")){cle
 })();
 </script>
 <script>(function(){
-var NET=window.__BONSAI_NET||"xrpl",NODES=window.__LUMA_NODES||["wss://node.starsky-luma.org","wss://luma-node.aixalpha.workers.dev"];
+var NET=window.__BONSAI_NET||"xrpl",NODES=window.__LUMA_NODES||["wss://luma-node.aixalpha.workers.dev","wss://node.starsky-luma.org","wss://node.lumanetwork.org"];
 var AL="rpshnaf39wBUDNEGHJKLM4PQRST7VWXYZ2bcdeCg65jkm8oFqi1tuvAxyz";
 function b58d(s){var n=0n;for(var i=0;i<s.length;i++){var k=AL.indexOf(s[i]);if(k<0)return null;n=n*58n+BigInt(k)}var h=n.toString(16);if(h.length%2)h="0"+h;var a=[];for(var j=0;j<h.length;j+=2)a.push(parseInt(h.substr(j,2),16));while(a.length<25)a.unshift(0);return a}
 function b58e(a){var n=0n;a.forEach(function(x){n=n*256n+BigInt(x)});var o="";while(n>0n){o=AL[Number(n%58n)]+o;n/=58n}for(var i=0;i<a.length&&a[i]===0;i++)o="r"+o;return o}
@@ -2863,6 +2863,24 @@ function setNet(n){try{localStorage.setItem("bonsai_net",n)}catch(e){}var u=loca
 function ensureSwitch(){var aside=document.querySelector("aside");if(!aside||document.getElementById("net-sw"))return;var nav=aside.querySelector("nav");if(!nav)return;var d=document.createElement("div");d.id="net-sw";d.className="net-sw";d.setAttribute("role","group");d.setAttribute("aria-label","Network");d.innerHTML='<button type="button" data-net="xrpl" class="'+(NET==="xrpl"?"on":"")+'">XRPL</button><button type="button" data-net="luma" class="'+(NET==="luma"?"on":"")+'">LUMA</button>';d.addEventListener("click",function(e){var b=e.target.closest("[data-net]");if(!b)return;var n=b.getAttribute("data-net");if(n!==NET)setNet(n)});nav.parentNode.insertBefore(d,nav)}
 new MutationObserver(ensureSwitch).observe(document.body,{childList:true,subtree:true});ensureSwitch();
 if(NET!=="luma"){return}
+(function(){
+var SH={},cache={},RA=/\br[1-9A-HJ-NP-Za-km-z]{24,34}\b/g;
+function shr(a,L){SH[a]=L;SH[a.slice(0,6)+"..."+a.slice(-4)]=L.slice(0,6)+"..."+L.slice(-4)}
+(window.__LUMA_MAP||[]).forEach(function(p){toL(p[1]).then(function(L){if(L){shr(p[0],L);shr(p[1],L);cache[p[0]]=L;cache[p[1]]=L;sched()}})});
+function conv(a){if(a in cache)return cache[a];cache[a]=a;toL(a).then(function(L){return toR(L).then(function(r){if(r===a){cache[a]=L;sched()}})}).catch(function(){});return a}
+function fix(s){if(!s||s.length<3)return s;var o=s;
+o=o.replace(/XRP Ledger/g,"LUMA Network").replace(/XRPL/g,"LUMA").replace(/\bXRP\b/g,"LUMA").replace(/\bRLUSD\b/g,"USD");
+o=o.replace(RA,conv);for(var k in SH){if(k.indexOf("...")>0&&o.indexOf(k)>=0)o=o.split(k).join(SH[k])}
+return o}
+function walk(n){if(n.nodeType===3){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(p.nodeName))return;var v=n.nodeValue,f=fix(v);if(f!==v)n.nodeValue=f;return}
+if(n.nodeType!==1||/^(SCRIPT|STYLE|TEXTAREA|INPUT)$/.test(n.nodeName)||n.id==="net-sw"||n.id==="ab-root"||n.id==="ln-root"||n.id==="bd-root"||n.id==="bw-root"||n.id==="br-root")return;
+var cn=n.childNodes;if(cn.length>=2&&cn.length<=4){var all=true,j="";for(var i=0;i<cn.length;i++){if(cn[i].nodeType!==3){all=false;break}j+=cn[i].nodeValue}if(all&&SH[j]){cn[0].nodeValue=SH[j];for(var m=1;m<cn.length;m++)cn[m].nodeValue="";return}}
+for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
+var q=false;function sched(){if(!q){q=true;setTimeout(run,60)}}function run(){q=false;if(document.body)walk(document.body)}
+new MutationObserver(function(){if(!q){q=true;setTimeout(run,60)}}).observe(document.documentElement,{childList:true,subtree:true,characterData:true});
+document.title=fix(document.title);run();
+})();
+
 
 // ---------- LUMA dashboard ----------
 var root=document.createElement("div");root.id="ld-root";root.setAttribute("role","region");root.setAttribute("aria-label","LUMA Mainnet dashboard");
@@ -2873,8 +2891,8 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;
 function fmt(n,d){if(n===null||n===undefined||isNaN(n))return"n/a";return Number(n).toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
 function name(c){if(!c)return"";if(c.length===40){var t="";for(var i=0;i<40;i+=2){var v=parseInt(c.substr(i,2),16);if(!v)break;t+=String.fromCharCode(v)}return t||c}return c}
 var seq=1,USD_ISS="rBKJCkudAAxM4YuP1rs6FqtK9GwzQv8epC";
-var HTTPB=["https://node.starsky-luma.org","https://luma-node.aixalpha.workers.dev"];
-function conn(url){return new Promise(function(res,rej){var w;try{w=new WebSocket(url)}catch(e){return rej(new Error("WebSocket blocked: "+e.message))}var t=setTimeout(function(){try{w.close()}catch(e){}rej(new Error("connect timeout"))},8000);w.onopen=function(){clearTimeout(t);res(w)};w.onerror=function(){clearTimeout(t);rej(new Error("connect failed"))}})}
+var HTTPB=["https://luma-node.aixalpha.workers.dev","https://node.starsky-luma.org","https://node.lumanetwork.org"];
+function conn(url){return new Promise(function(res,rej){var w;try{w=new (window.__RawWS||WebSocket)(url)}catch(e){return rej(new Error("WebSocket blocked: "+e.message))}var t=setTimeout(function(){try{w.close()}catch(e){}rej(new Error("connect timeout"))},8000);w.onopen=function(){clearTimeout(t);res(w)};w.onerror=function(){clearTimeout(t);rej(new Error("connect failed"))}})}
 function wsask(w,cmd,p){return new Promise(function(res,rej){var id=seq++,t=setTimeout(function(){w.removeEventListener("message",h);rej(new Error(cmd+" timeout"))},10000);function h(e){var d;try{d=JSON.parse(e.data)}catch(x){return}if(d.id!==id)return;clearTimeout(t);w.removeEventListener("message",h);if(d.status==="success"||(d.result&&d.result.status==="success"))res(d.result||d);else{var er=new Error(d.error_message||d.error||"error");er.code=d.error;rej(er)}}w.addEventListener("message",h);var m={id:id,command:cmd};for(var k in p)m[k]=p[k];w.send(JSON.stringify(m))})}
 function httpask(base,cmd,p){var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},10000);return fetch(base,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({method:cmd,params:[p||{}]}),signal:ctl.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){var r=d.result||d;if(r.status==="success")return r;var er=new Error(r.error_message||r.error||"error");er.code=r.error;throw er})}
 // transport: WebSocket on the first reachable node, else JSON-RPC over HTTPS
@@ -2932,7 +2950,7 @@ function card(c,lu){var T=c.t;if(c.err)return'<div class="ld-c"><h3>'+T.n+'<em>L
  else if(c.poolUsd)pl='<div class="ld-r"><span>Pool (USD)</span><span>'+fmt(c.poolUsd.usd,2)+' USD / '+fmt(c.poolUsd.tok,2)+' '+esc(T.n)+'</span></div><div class="ld-r"><span>Price</span><span>$'+fmt(c.poolUsd.px,6)+'</span></div>';
  return'<div class="ld-c"><h3>'+T.n+'<em>LUMA</em></h3><div class="ld-r"><span>Issued</span><span>'+(c.supply===null?"n/a":fmt(c.supply,0))+'</span></div><div class="ld-r"><span>Holders</span><span>'+fmt(c.holders,0)+'</span></div><div class="ld-r"><span>Genesis holds</span><span>'+(c.gen===null?"n/a":fmt(c.gen,0))+'</span></div>'+pl+'<div class="ld-r"><span>Currency code</span><span class="ld-m">'+esc(c.code||"n/a")+'</span></div><div class="ld-r"><span>Issuer</span><span class="ld-m">'+T.l+'</span></div></div>'}
 var timer=null;
-function open(){root.classList.add("ld-on");document.body.classList.add("ld-open");load();clearInterval(timer);timer=setInterval(function(){if(root.classList.contains("ld-on"))load()},20000)}
+function open(){if(!window.__LD_OVERLAY)return;root.classList.add("ld-on");document.body.classList.add("ld-open");load();clearInterval(timer);timer=setInterval(function(){if(root.classList.contains("ld-on"))load()},20000)}
 function close(){root.classList.remove("ld-on");document.body.classList.remove("ld-open");clearInterval(timer)}
 root.querySelector("#ld-rf").addEventListener("click",load);
 document.addEventListener("click",function(e){var b=e.target&&e.target.closest?e.target.closest("button"):null;if(!b||!b.closest("aside,nav")||b.closest(".abr")||b.closest("#net-sw"))return;var t=b.textContent.replace(/\s+/g," ").trim();if(t==="Dashboard")setTimeout(open,0);else close()},true);
