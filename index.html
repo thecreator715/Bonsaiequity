@@ -2814,6 +2814,7 @@ var css=[
 ".ab-hero{min-height:calc(100vh - 48px);display:block;text-align:center;padding-top:380px;background:linear-gradient(180deg,rgba(0,0,0,.2) 0,rgba(0,0,0,.4) 150px,rgba(0,0,0,.9) 300px,#000 390px),radial-gradient(80% 50% at 50% 0%,rgba(52,211,153,.14),transparent 70%)}",
 ".ab-hero.solid{background:radial-gradient(80% 60% at 50% 0%,rgba(52,211,153,.22),transparent 70%),#000;padding-top:120px}",
 ".ab-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#a1a1a6;word-break:break-all}",
+".ab-tb{margin-top:44px;font-size:16px}.ab-tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px;padding:16px 8px;border-bottom:1px solid rgba(255,255,255,.12);align-items:start}.ab-tr.h{font-size:12px;letter-spacing:.12em;color:#34D399;font-weight:600;text-transform:uppercase;border-bottom-color:rgba(255,255,255,.22)}.ab-tr>div:first-child{font-weight:600}.ab-l .ab-tr{border-bottom-color:rgba(0,0,0,.12)}.ab-l .ab-tr.h{color:#0a7a55;border-bottom-color:rgba(0,0,0,.25)}.ab-tr .ab-mono{word-break:break-all}",
 ".ab-tbl{width:100%;border-collapse:collapse;margin-top:44px;font-size:16px}.ab-tbl th{text-align:left;font-size:12px;letter-spacing:.12em;color:#34D399;font-weight:600;padding:12px 10px;border-bottom:1px solid rgba(255,255,255,.18);text-transform:uppercase}.ab-tbl td{padding:16px 10px;border-bottom:1px solid rgba(255,255,255,.1);vertical-align:top}.ab-tbl td:first-child{font-weight:600;white-space:nowrap}.ab-tblw{overflow-x:auto}",
 ".ab-hero .ab-h{font-size:clamp(46px,10vw,124px);letter-spacing:-.045em}",
 ".ab-hero .ab-p{margin:0 auto 34px;text-align:center}",
@@ -2843,6 +2844,7 @@ var css=[
 ".ab-st b{display:block;font-size:clamp(38px,6vw,76px);letter-spacing:-.045em;font-weight:700;line-height:1}",
 ".ab-st span{display:block;margin-top:10px;font-size:14px;color:#a1a1a6;line-height:1.35}",
 ".ab-l .ab-st span{color:#6e6e73}",
+".ab-win{margin-top:48px;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#0a0a14;box-shadow:0 40px 90px rgba(0,0,0,.55)}.ab-wb{display:flex;align-items:center;gap:7px;padding:11px 14px;background:#14141f;border-bottom:1px solid rgba(255,255,255,.08);font-size:12px;color:#8e8ea0}.ab-wb i{width:10px;height:10px;border-radius:50%;background:#3a3a4a;display:block}.ab-wb span{margin-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ab-win img{display:block;width:100%;height:auto}.ab-shots{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;justify-content:center}.ab-shots button{border:1px solid rgba(255,255,255,.18);background:transparent;color:#d2d2d7;border-radius:980px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}.ab-shots button.on{background:#34D399;border-color:#34D399;color:#04140d;font-weight:600}",
 ".ab-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}",
 ".ab-chip{font-size:15px;font-weight:600;padding:10px 18px;border-radius:980px;background:#1d1d1f;border:1px solid rgba(255,255,255,.08);letter-spacing:.01em}",
 ".ab-l .ab-chip{background:#fff;border-color:rgba(0,0,0,.08)}",
@@ -2863,6 +2865,7 @@ var css=[
 "body.ab-open aside nav button[data-ab]{background:rgba(16,185,129,.1)!important;border-color:rgba(16,185,129,.2)!important;color:#34d399!important}",
 "@media(prefers-reduced-motion:reduce){.ab-rv{opacity:1;transform:none;transition:none}.ab-sc{scroll-behavior:auto}}",
 "@media(max-width:900px){.ab-c,.ab-c.w2,.ab-c.w3,.ab-c.w1{grid-column:span 12;min-height:0}.ab-stats{grid-template-columns:repeat(2,1fr)}.ab-tl{grid-template-columns:1fr 1fr}.ab-s{padding:84px 20px}}",
+"@media(max-width:767px){.ab-hero:not(.solid){padding-top:330px;background:linear-gradient(180deg,rgba(0,0,0,.1) 0,rgba(0,0,0,.3) 150px,#000 320px),radial-gradient(80% 50% at 50% 0%,rgba(52,211,153,.14),transparent 70%)}.ab-tr{display:block;padding:14px 4px}.ab-tr.h{display:none}.ab-tr>div{display:flex;justify-content:space-between;gap:16px;padding:3px 0}.ab-tr>div:first-child{font-size:17px;padding-bottom:6px}.ab-tr>div[data-l]:before{content:attr(data-l);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#8e8e93;flex:none;padding-top:2px}.ab-tr>div[data-l]{text-align:right}}",
 "@media(max-width:520px){.ab-tl{grid-template-columns:1fr}.ab-list li{flex-direction:column;gap:4px}.ab-list li span{text-align:left}}"
 ].join("\n");
 var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
@@ -2975,7 +2978,7 @@ bento([
 
 var TOK35={cur:["EUR","GBP","JPY","CAD","AUD","CHF","CNY","HKD","SGD","NZD","MXN","BRL","INR","KRW","ZAR","AED","SAR","TRY","PHP","THB"],met:["GOLD","SILVER","COPPER","PLATINUM"],cry:["BTCZ","ETHZ","SOLZ","XLMZ","XRPZ"],stk:["NVDAX","AMDX","AAPLX","TSLAX","ANTX"]};
 function chips(a){return '<div class="ab-chips ab-rv" style="margin-top:20px">'+a.map(function(t){return '<span class="ab-chip">'+t+'</span>'}).join("")+'</div>'}
-function tbl(head,rows){return '<div class="ab-tblw ab-rv"><table class="ab-tbl"><thead><tr>'+head.map(function(x){return '<th>'+x+'</th>'}).join("")+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join("")+'</tr>'}).join("")+'</tbody></table></div>'}
+function tbl(head,rows){return '<div class="ab-tb ab-rv" style="--n:'+head.length+'"><div class="ab-tr h">'+head.map(function(x){return '<div>'+x+'</div>'}).join("")+'</div>'+rows.map(function(r){return '<div class="ab-tr">'+r.map(function(x,k){return '<div'+(k?' data-l="'+head[k]+'"':'')+'>'+x+'</div>'}).join("")+'</div>'}).join("")+'</div>'}
 
 var LN=''+
 '<section class="ab-s ab-hero solid" id="ln-top"><div class="ab-w"><div class="ab-tag ab-rv"><span>LUMA NETWORK</span><span>A PRODUCT BY BONSAI</span></div>'+
@@ -3031,6 +3034,8 @@ bento([
  {cls:"w2",k:"Trade",h:"DEX, pools and leverage",p:"Order book and AMM pools, token creator and market pages, and leverage with live entry, mark and liquidation prices."},
  {cls:"w2",k:"Run a node",h:"Join the network",p:"Request to run a supporting node from inside Starsky. Requests are approved in the control panel."}
 ])+
+'<div class="ab-win ab-rv"><div class="ab-wb"><i></i><i></i><i></i><span id="ln-shot-t">starsky-luma.org · Portfolio</span></div><img id="ln-shot" src="luma/starsky-portfolio.jpg" alt="Starsky wallet portfolio dashboard on LUMA Mainnet" loading="lazy"></div>'+
+'<div class="ab-shots ab-rv">'+[["portfolio","Portfolio"],["swap","Swap"],["pools","Pools"],["bot","Trading Bot"],["social","Social"],["network","Network"]].map(function(s,i){return '<button type="button" data-shot="'+s[0]+'" data-t="'+s[1]+'"'+(i?'':' class="on"')+'>'+s[1]+'</button>'}).join("")+'</div>'+
 '<div class="ab-btns ab-rv" style="margin-top:44px;justify-content:flex-start"><a class="ab-b" href="https://starsky-luma.org" target="_blank" rel="noopener">Open Starsky ↗</a></div></div></section>'+
 
 '<section class="ab-s" id="ln-bridge"><div class="ab-w"><p class="ab-k ab-rv">INTEROPERABILITY</p><h2 class="ab-h2 ab-rv">Bridge to the XRP Ledger.<br><span class="ab-g">Or build your own chain.</span></h2>'+
@@ -3084,6 +3089,7 @@ function mk(o){
   function jump(k){var el=document.getElementById(o.prefix+"-"+(k==="top"?"top":k));if(el)sc.scrollTo({top:el.offsetTop});}
   root.addEventListener("click",function(e){
     var j=e.target.closest("[data-jump]");if(j){e.preventDefault();jump(j.getAttribute("data-jump"));return;}
+    var sh=e.target.closest("[data-shot]");if(sh){var im=root.querySelector("#ln-shot");if(im){im.src="luma/starsky-"+sh.getAttribute("data-shot")+".jpg";root.querySelector("#ln-shot-t").textContent="starsky-luma.org · "+sh.getAttribute("data-t");root.querySelectorAll("[data-shot]").forEach(function(b){b.classList.toggle("on",b===sh)});}return;}
     var g=e.target.closest("[data-go]");if(g){goTarget(g.getAttribute("data-go"),api);return;}
     var a=e.target.closest("[data-act]");if(a){jump(a.getAttribute("data-act"));}
   });
