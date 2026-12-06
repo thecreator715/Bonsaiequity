@@ -2565,3 +2565,225 @@ document.addEventListener("click",function(e){
 if(location.hash==="#build-with-bonsai"){var t0=setInterval(function(){if(document.querySelector("[data-bw]")){clearInterval(t0);open();}},300);setTimeout(function(){clearInterval(t0)},8000);}
 })();
 </script>
+<script>(function(){
+"use strict";
+if(window.__BD_LOADED__)return;window.__BD_LOADED__=true;
+var DOCS=[{"slug": "absorption-backing-report", "title": "Absorption & Backing Report", "cat": "Company", "pages": 9, "w": 850, "h": 1100, "pad": 1, "size": 30783}, {"slug": "corporate-introduction", "title": "Corporate Introduction", "cat": "Company", "pages": 8, "w": 850, "h": 1100, "pad": 1, "size": 22271}, {"slug": "announcement", "title": "BONSAI Announcement", "cat": "Company", "pages": 5, "w": 850, "h": 1100, "pad": 1, "size": 13551}, {"slug": "roadmap-q4-2026", "title": "Roadmap Q4 2026", "cat": "Company", "pages": 6, "w": 850, "h": 1100, "pad": 1, "size": 18705}, {"slug": "rate-card", "title": "Rate Card", "cat": "Company", "pages": 3, "w": 850, "h": 1100, "pad": 1, "size": 95091}, {"slug": "usdm-proposal", "title": "USDM Proposal USDM-01", "cat": "Tokens & Finance", "pages": 27, "w": 850, "h": 1100, "pad": 2, "size": 869200}, {"slug": "usdx-treasury-dossier", "title": "USDX Treasury Dossier", "cat": "Tokens & Finance", "pages": 16, "w": 850, "h": 1100, "pad": 2, "size": 74484}, {"slug": "token-otc-offering", "title": "Token OTC Offering Round", "cat": "Tokens & Finance", "pages": 7, "w": 850, "h": 1100, "pad": 1, "size": 128482}, {"slug": "bonsai-dex-dossier", "title": "BONSAI DEX Platform Dossier", "cat": "Platforms", "pages": 13, "w": 850, "h": 1100, "pad": 2, "size": 150304}, {"slug": "aix-alpha-v2-dossier", "title": "AIX Alpha v2.0 AI Suite Dossier", "cat": "Platforms", "pages": 25, "w": 850, "h": 1100, "pad": 2, "size": 97724}, {"slug": "aix-alpha-v3", "title": "AIX Alpha v3.0", "cat": "Platforms", "pages": 17, "w": 827, "h": 1170, "pad": 2, "size": 135350}, {"slug": "magicmint-whitepaper", "title": "MagicMint Whitepaper v2.0", "cat": "MagicMint", "pages": 46, "w": 850, "h": 1100, "pad": 2, "size": 1733178}, {"slug": "magicmint-genesis-printer", "title": "MAGICMINT Genesis Printer Offering", "cat": "MagicMint", "pages": 6, "w": 850, "h": 1100, "pad": 1, "size": 125848}, {"slug": "magicmint-community-letter", "title": "MAGICMINT Community Letter", "cat": "Community Letters", "pages": 5, "w": 850, "h": 1100, "pad": 1, "size": 15797}, {"slug": "aix-community-letter", "title": "AIX Community Letter", "cat": "Community Letters", "pages": 5, "w": 850, "h": 1100, "pad": 1, "size": 15272}, {"slug": "lovecoin-community-letter", "title": "LOVECOIN NETWORK Community Letter", "cat": "Community Letters", "pages": 5, "w": 850, "h": 1100, "pad": 1, "size": 14570}, {"slug": "magicmint-acquisition-memo", "title": "MAGICMINT Acquisition Memorandum", "cat": "Acquisition Memoranda", "pages": 8, "w": 850, "h": 1100, "pad": 1, "size": 24034}, {"slug": "aix-acquisition-memo", "title": "AIX Acquisition Memorandum", "cat": "Acquisition Memoranda", "pages": 9, "w": 850, "h": 1100, "pad": 1, "size": 25507}, {"slug": "lovecoin-acquisition-memo", "title": "LOVECOIN NETWORK Acquisition Memorandum", "cat": "Acquisition Memoranda", "pages": 7, "w": 850, "h": 1100, "pad": 1, "size": 21242}];
+var BASE="docs/";
+var css=[
+"#bd-root{position:fixed;top:0;right:0;bottom:0;left:0;z-index:31;background:#050B09;color:#E8F1ED;font-family:Inter,system-ui,sans-serif;display:none;flex-direction:column}",
+"@media(min-width:768px){#bd-root{left:256px}}",
+"#bd-root.bd-on{display:flex}",
+"#bd-bar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #12241F;background:#030705}",
+"#bd-bar .bd-t{font-weight:700;font-size:14px;letter-spacing:.04em;margin-right:auto;min-width:0}",
+"#bd-bar .bd-t small{display:block;font-weight:500;font-size:11px;color:#8FA099;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}",
+".bd-btn{background:#0B1713;border:1px solid #1E3B31;color:#E8F1ED;border-radius:8px;min-width:36px;height:36px;padding:0 10px;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:inherit;text-decoration:none}",
+".bd-btn:hover{border-color:#34D399;color:#34D399}",
+".bd-btn.bd-act{background:#0E2A20;border-color:#34D399;color:#34D399}",
+".bd-btn:focus-visible,#bd-pg:focus-visible,#bd-q:focus-visible{outline:2px solid #34D399;outline-offset:2px}",
+"#bd-pg{width:44px;height:36px;background:#0B1713;border:1px solid #1E3B31;color:#E8F1ED;border-radius:8px;text-align:center;font-size:13px;font-family:inherit}",
+"#bd-of{font-size:13px;color:#A7BDB3}#bd-zl{font-size:12px;color:#A7BDB3;min-width:42px;text-align:center}",
+"#bd-lib{flex:1;min-height:0;overflow:auto;padding:24px 20px 56px;background:#0A1411}",
+"#bd-q{width:100%;max-width:420px;height:40px;background:#0B1713;border:1px solid #1E3B31;color:#E8F1ED;border-radius:10px;padding:0 14px;font-size:14px;font-family:inherit;margin:0 0 6px}",
+".bd-h{font-size:12px;letter-spacing:.14em;color:#34D399;font-weight:600;margin:26px 0 12px;text-transform:uppercase}",
+".bd-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}",
+".bd-card{background:#0B1713;border:1px solid #12241F;border-radius:12px;padding:10px;cursor:pointer;text-align:left;color:inherit;font-family:inherit;display:flex;flex-direction:column;gap:10px}",
+".bd-card:hover{border-color:#34D399}",
+".bd-card:focus-visible{outline:2px solid #34D399;outline-offset:2px}",
+".bd-cv{position:relative;width:100%;aspect-ratio:17/22;background:#fff;border-radius:4px;overflow:hidden}",
+".bd-cv img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}",
+".bd-ct{font-weight:600;font-size:14px;line-height:1.3}",
+".bd-cm{font-size:12px;color:#8FA099}",
+"#bd-empty{display:none;color:#8FA099;font-size:14px;margin-top:20px}",
+"#bd-read{flex:1;min-height:0;display:none}",
+"#bd-root.bd-reading #bd-read{display:flex}#bd-root.bd-reading #bd-lib{display:none}",
+"#bd-root:not(.bd-reading) .bd-rd{display:none!important}",
+"#bd-root.bd-reading .bd-lb{display:none!important}",
+"#bd-thumbs{width:150px;flex-shrink:0;overflow-y:auto;border-right:1px solid #12241F;background:#030705;padding:12px 10px}",
+"@media(max-width:767px){#bd-thumbs{display:none}}",
+".bd-th{display:block;width:100%;background:none;border:2px solid transparent;border-radius:8px;padding:6px;margin-bottom:8px;cursor:pointer;color:#A7BDB3;font-size:11px;text-align:center;font-family:inherit}",
+".bd-th:hover{border-color:#1E3B31}.bd-th.bd-cur{border-color:#34D399;color:#34D399}",
+".bd-th img{width:100%;display:block;background:#fff;border-radius:3px;margin-bottom:4px}",
+"#bd-scroll{flex:1;min-width:0;overflow:auto;background:#0A1411;padding:24px 16px 48px}",
+".bd-pw{margin:0 auto 24px;position:relative;box-shadow:0 6px 28px rgba(0,0,0,.55);background:#fff;overflow:hidden}",
+".bd-pw img{width:100%;height:100%;display:block}",
+".bd-lbl{text-align:center;font-size:12px;color:#8FA099;margin:-14px auto 22px}",
+"#bd-root.bd-grid #bd-scroll{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;align-content:start}",
+"#bd-root.bd-grid .bd-pw{margin:0;cursor:pointer;width:auto!important;height:auto!important;aspect-ratio:var(--ar)}",
+"#bd-root.bd-grid .bd-lbl{display:none}",
+"body.bd-open aside nav button:not([data-bwd]){background:transparent!important;border-color:transparent!important;color:#A1B8B1!important;box-shadow:none!important}",
+"body.bd-open aside nav button[data-bwd]{background:rgba(16,185,129,.1)!important;border-color:rgba(16,185,129,.2)!important;color:#34d399!important}"
+].join("\n");
+var st=document.createElement("style");st.textContent=css;document.head.appendChild(st);
+
+var ICO={
+ prev:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
+ next:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>',
+ grid:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
+ dl:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>',
+ lib:'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h6v14H3zM11 5h4v14h-4zM17 7l4 1-3 12-4-1z"/></svg>',
+ nav:'<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-[#5C7770]" aria-hidden="true"><path d="M14 3H6a2 2 0 00-2 2v14a2 2 0 002 2h12a2 2 0 002-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></svg>'
+};
+var TOTAL=DOCS.reduce(function(a,d){return a+d.pages},0);
+var root=document.createElement("div");root.id="bd-root";root.setAttribute("role","region");root.setAttribute("aria-label","Bonsai Documents viewer");
+root.innerHTML=
+'<div id="bd-bar">'+
+ '<button class="bd-btn bd-rd" id="bd-back" aria-label="Back to all documents">'+ICO.lib+'All documents</button>'+
+ '<div class="bd-t"><span id="bd-title">BONSAI DOCUMENTS</span><small id="bd-sub">'+DOCS.length+' documents · '+TOTAL+' pages · read online or download</small></div>'+
+ '<button class="bd-btn bd-rd" id="bd-prev" aria-label="Previous page">'+ICO.prev+'</button>'+
+ '<input class="bd-rd" id="bd-pg" aria-label="Page number" inputmode="numeric" value="1"><span class="bd-rd" id="bd-of"></span>'+
+ '<button class="bd-btn bd-rd" id="bd-next" aria-label="Next page">'+ICO.next+'</button>'+
+ '<button class="bd-btn bd-rd" id="bd-zo" aria-label="Zoom out">−</button><span class="bd-rd" id="bd-zl">100%</span><button class="bd-btn bd-rd" id="bd-zi" aria-label="Zoom in">+</button>'+
+ '<button class="bd-btn bd-rd" id="bd-fit">Fit page</button>'+
+ '<button class="bd-btn bd-rd" id="bd-gv" aria-pressed="false">'+ICO.grid+'All pages</button>'+
+ '<a class="bd-btn bd-rd" id="bd-dl" download>'+ICO.dl+'Download PDF</a>'+
+'</div>'+
+'<div id="bd-lib"><input id="bd-q" type="search" placeholder="Search documents…" aria-label="Search documents"><div id="bd-cards"></div><div id="bd-empty">No documents match.</div></div>'+
+'<div id="bd-read"><div id="bd-thumbs" aria-label="Page thumbnails"></div><div id="bd-scroll" tabindex="0"></div></div>';
+document.body.appendChild(root);
+var $=function(i){return document.getElementById(i)};
+var scrollEl=$("bd-scroll"),thumbs=$("bd-thumbs");
+
+function pad(n,w){n=String(n);while(n.length<w)n="0"+n;return n}
+function pimg(d,i){return BASE+d.slug+"/p-"+pad(i,d.pad)+".jpg"}
+function timg(d,i){return BASE+d.slug+"/t-"+pad(i,d.pad)+".jpg"}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+
+// library
+function renderLib(q){
+  q=(q||"").toLowerCase().trim();
+  var host=$("bd-cards");host.innerHTML="";var cats=[],shown=0;
+  DOCS.forEach(function(d){if(cats.indexOf(d.cat)<0)cats.push(d.cat)});
+  cats.forEach(function(c){
+    var list=DOCS.filter(function(d){return d.cat===c&&(!q||(d.title+" "+d.cat).toLowerCase().indexOf(q)>=0)});
+    if(!list.length)return;
+    var h=document.createElement("div");h.className="bd-h";h.textContent=c;host.appendChild(h);
+    var g=document.createElement("div");g.className="bd-cards";
+    list.forEach(function(d){
+      shown++;
+      var b=document.createElement("button");b.className="bd-card";b.type="button";
+      b.innerHTML='<div class="bd-cv"><img loading="lazy" alt="" src="'+pimg(d,1)+'"></div><div><div class="bd-ct">'+esc(d.title)+'</div><div class="bd-cm">'+d.pages+' pages · PDF '+Math.max(1,Math.round(d.size/1024))+' KB</div></div>';
+      b.addEventListener("click",function(){openDoc(d)});
+      g.appendChild(b);
+    });
+    host.appendChild(g);
+  });
+  $("bd-empty").style.display=shown?"none":"block";
+}
+$("bd-q").addEventListener("input",function(){renderLib(this.value)});
+$("bd-q").addEventListener("keydown",function(e){e.stopPropagation()});
+
+// reader
+var doc=null,N=0,wraps=[],zoom=1,fitMode=true,cur=1,grid=false,lockUntil=0;
+function openDoc(d){
+  doc=d;N=d.pages;cur=1;grid=false;fitMode=true;
+  root.classList.remove("bd-grid");root.classList.add("bd-reading");
+  $("bd-gv").classList.remove("bd-act");
+  $("bd-title").textContent=d.title;$("bd-sub").textContent=d.cat+" · "+d.pages+" pages";
+  $("bd-of").textContent="/ "+N;$("bd-pg").value=1;
+  var a=$("bd-dl");a.href=BASE+d.slug+".pdf";a.setAttribute("download",d.title.replace(/[^\w\- ]+/g,"")+".pdf");
+  scrollEl.innerHTML="";thumbs.innerHTML="";wraps=[];
+  for(var i=1;i<=N;i++){(function(i){
+    var w=document.createElement("div");w.className="bd-pw";w.style.setProperty("--ar",d.w+"/"+d.h);
+    w.innerHTML='<img loading="lazy" alt="'+esc(d.title)+', page '+i+'" src="'+pimg(d,i)+'">';
+    scrollEl.appendChild(w);wraps.push(w);
+    var l=document.createElement("div");l.className="bd-lbl";l.textContent="Page "+i+" of "+N;scrollEl.appendChild(l);
+    w.addEventListener("click",function(){if(grid){setGrid(false);go(i,true);}});
+    var t=document.createElement("button");t.className="bd-th";t.setAttribute("aria-label","Go to page "+i);
+    t.innerHTML='<img loading="lazy" alt="" src="'+timg(d,i)+'"><span>'+i+'</span>';
+    t.addEventListener("click",function(){setGrid(false);go(i,true);});
+    thumbs.appendChild(t);
+  })(i);}
+  scrollEl.scrollTop=0;layout();setCur(1);
+  try{history.replaceState(null,"","#bonsai-documents/"+d.slug)}catch(e){}
+}
+function showLib(){
+  doc=null;root.classList.remove("bd-reading","bd-grid");
+  $("bd-title").textContent="BONSAI DOCUMENTS";$("bd-sub").textContent=DOCS.length+" documents · "+TOTAL+" pages · read online or download";
+  try{history.replaceState(null,"","#bonsai-documents")}catch(e){}
+}
+function layout(){
+  if(!doc)return;
+  var ar=doc.w/doc.h,avail=Math.max(260,scrollEl.clientWidth-32);
+  if(!grid){
+    if(fitMode)zoom=Math.max(.3,Math.min(1.6,(Math.min(avail,(scrollEl.clientHeight-48)*ar))/800));
+    wraps.forEach(function(w){w.style.width=Math.round(800*zoom)+"px";w.style.height=Math.round(800*zoom/ar)+"px"});
+    $("bd-zl").textContent=Math.round(zoom*100)+"%";
+  }else{wraps.forEach(function(w){w.style.width="";w.style.height=""});$("bd-zl").textContent="—";}
+}
+function go(n,smooth){
+  n=Math.max(1,Math.min(N,n));var w=wraps[n-1];if(!w)return;
+  scrollEl.style.scrollBehavior=smooth?"smooth":"auto";
+  lockUntil=Date.now()+(smooth?800:120);
+  scrollEl.scrollTo({top:w.offsetTop-24});setCur(n);
+}
+function setCur(n){
+  cur=n;$("bd-pg").value=n;
+  var ths=thumbs.children;for(var i=0;i<ths.length;i++)ths[i].classList.toggle("bd-cur",i===n-1);
+  var t=ths[n-1];if(t&&thumbs.offsetParent){var r=t.offsetTop;if(r<thumbs.scrollTop||r+t.offsetHeight>thumbs.scrollTop+thumbs.clientHeight)thumbs.scrollTo({top:r-12});}
+}
+scrollEl.style.position="relative";
+scrollEl.addEventListener("scroll",function(){
+  if(!doc||grid||Date.now()<lockUntil)return;
+  var mid=scrollEl.scrollTop+scrollEl.clientHeight*0.35,best=1;
+  for(var i=0;i<N;i++){if(wraps[i].offsetTop-24<=mid)best=i+1;}
+  if(best!==cur)setCur(best);
+});
+function setZoom(z){fitMode=false;zoom=Math.max(.3,Math.min(2.2,z));var k=cur;layout();go(k,false);}
+function setGrid(g){grid=g;root.classList.toggle("bd-grid",g);$("bd-gv").classList.toggle("bd-act",g);$("bd-gv").setAttribute("aria-pressed",g?"true":"false");layout();if(!g)go(cur,false);}
+$("bd-back").onclick=showLib;
+$("bd-prev").onclick=function(){go(cur-1,true)};
+$("bd-next").onclick=function(){go(cur+1,true)};
+$("bd-zi").onclick=function(){setZoom(zoom+.15)};
+$("bd-zo").onclick=function(){setZoom(zoom-.15)};
+$("bd-fit").onclick=function(){fitMode=true;layout();go(cur,false)};
+$("bd-gv").onclick=function(){setGrid(!grid)};
+$("bd-pg").addEventListener("change",function(){var v=parseInt(this.value,10);if(v)go(v,true);else this.value=cur;});
+$("bd-pg").addEventListener("keydown",function(e){e.stopPropagation()});
+document.addEventListener("keydown",function(e){
+  if(!root.classList.contains("bd-on")||!doc)return;
+  var tg=(e.target&&e.target.tagName)||"";if(tg==="INPUT"||tg==="TEXTAREA")return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(cur+1,true);}
+  else if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1,true);}
+  else if(e.key==="Home"){e.preventDefault();go(1,true);}
+  else if(e.key==="End"){e.preventDefault();go(N,true);}
+  else if(e.key==="g"){setGrid(!grid);}
+  else if(e.key==="Escape"){showLib();}
+});
+window.addEventListener("resize",function(){if(root.classList.contains("bd-on")&&doc){var k=cur;layout();if(!grid)go(k,false);}});
+
+function open(slug){
+  var other=document.getElementById("bw-root");if(other&&other.classList.contains("bw-on")){other.classList.remove("bw-on");document.body.classList.remove("bw-open");}
+  root.classList.add("bd-on");document.body.classList.add("bd-open");
+  var d=slug&&DOCS.filter(function(x){return x.slug===slug})[0];
+  if(d)openDoc(d);else if(!doc){renderLib($("bd-q").value);showLib();}
+  else{layout();}
+}
+function close(){
+  root.classList.remove("bd-on");document.body.classList.remove("bd-open");
+  try{if(/^#bonsai-documents/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}
+}
+renderLib("");
+
+function ensureNav(){
+  document.querySelectorAll("nav").forEach(function(nav){
+    if(nav.querySelector("[data-bwd]"))return;
+    var about=null;nav.querySelectorAll("button").forEach(function(b){if(/^\s*About\s*$/.test(b.textContent))about=b;});
+    if(!about)return;
+    var b=document.createElement("button");b.setAttribute("data-bwd","1");b.type="button";b.className=about.className;
+    b.innerHTML=ICO.nav+"Bonsai Documents";
+    b.addEventListener("click",function(){open();});
+    about.parentNode.insertBefore(b,about);
+  });
+}
+new MutationObserver(ensureNav).observe(document.body,{childList:true,subtree:true});
+ensureNav();
+document.addEventListener("click",function(e){
+  var btn=e.target&&e.target.closest?e.target.closest("button"):null;
+  if(!btn||btn.hasAttribute("data-bwd"))return;
+  if(root.classList.contains("bd-on")&&btn.closest("aside,nav"))close();
+},true);
+var m=/^#bonsai-documents(?:\/([\w-]+))?$/.exec(location.hash);
+if(m){var t0=setInterval(function(){if(document.querySelector("[data-bwd]")){clearInterval(t0);open(m[1]);}},300);setTimeout(function(){clearInterval(t0)},8000);}
+})();
+</script>
