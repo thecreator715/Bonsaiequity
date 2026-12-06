@@ -2993,8 +2993,8 @@ var css=[
 ".ab-g{background:linear-gradient(92deg,#6EE7B7,#34D399 35%,#2DD4BF 65%,#7DD3FC);-webkit-background-clip:text;background-clip:text;color:transparent}",
 ".ab-l{background:#f5f5f7;color:#1d1d1f}.ab-l .ab-p{color:#6e6e73}.ab-l .ab-k{color:#0A7A55}",
 ".ab-d2{background:#0a0a0b}",
-".ab-hero{min-height:calc(100vh - 48px);display:block;text-align:center;padding-top:110px;background:radial-gradient(80% 50% at 50% 0%,rgba(52,211,153,.18),transparent 70%),#000}",
-".ab-shot{position:relative;max-width:1080px;margin:0 auto 64px;border:1px solid #1C362E;border-radius:14px;background:#050B09;overflow:hidden;box-shadow:0 30px 90px rgba(52,211,153,.14),0 0 0 1px rgba(255,255,255,.03)}.ab-shot-bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#0A1411;border-bottom:1px solid #12241F;font:11px ui-monospace,monospace;color:#5C7770}.ab-shot-bar i{width:9px;height:9px;border-radius:50%;background:#1C362E;display:block}.ab-shot-vp{position:relative;width:100%;overflow:hidden;background:#050B09}.ab-shot-vp iframe{position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}.ab-shot-vp:after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,#000 100%);pointer-events:none}",
+".ab-hero{min-height:calc(100vh - 48px);display:block;text-align:center;padding-top:110px;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,rgba(0,0,0,.82) 380px,#000 760px),radial-gradient(80% 50% at 50% 0%,rgba(52,211,153,.18),transparent 70%),url(img/dashboard.jpg) center top/cover no-repeat,#000}",
+".ab-shot{position:relative;max-width:1080px;margin:0 auto 64px;border:1px solid #1C362E;border-radius:14px;background:#050B09;overflow:hidden;box-shadow:0 30px 90px rgba(52,211,153,.14),0 0 0 1px rgba(255,255,255,.03)}.ab-shot-bar{height:30px;display:flex;align-items:center;gap:6px;padding:0 12px;background:#0A1411;border-bottom:1px solid #12241F;font:11px ui-monospace,monospace;color:#5C7770}.ab-shot-bar i{width:9px;height:9px;border-radius:50%;background:#1C362E;display:block}.ab-shot-vp{position:relative;width:100%;overflow:hidden;background:#050B09}.ab-shot-vp iframe{display:none;position:absolute;left:0;top:0;width:1280px;height:800px;border:0;transform-origin:0 0;pointer-events:none}.ab-shot-vp:after{content:\"\";position:absolute;inset:0;background:linear-gradient(180deg,transparent 70%,#000 100%);pointer-events:none}",
 ".ab-hero.solid{background:radial-gradient(80% 60% at 50% 0%,rgba(52,211,153,.22),transparent 70%),#000;padding-top:120px}",
 ".ab-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:#a1a1a6;word-break:break-all}",
 ".ab-tb{margin-top:44px;font-size:16px}.ab-tr{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:16px;padding:16px 8px;border-bottom:1px solid rgba(255,255,255,.12);align-items:start}.ab-tr.h{font-size:12px;letter-spacing:.12em;color:#34D399;font-weight:600;text-transform:uppercase;border-bottom-color:rgba(255,255,255,.22)}.ab-tr>div:first-child{font-weight:600}.ab-l .ab-tr{border-bottom-color:rgba(0,0,0,.12)}.ab-l .ab-tr.h{color:#0a7a55;border-bottom-color:rgba(0,0,0,.25)}.ab-tr .ab-mono{word-break:break-all}",
@@ -3065,7 +3065,7 @@ var TOK=["BONSAI","LOVE","UNIONCOIN","DRIPPED","MAGIC","MINT","MAGICIAN","WIZARD
 
 var html=''+
 '<section class="ab-s ab-hero" id="ab-top"><div class="ab-w">'+
-'<div class="ab-shot ab-rv" id="ab-shot"><div class="ab-shot-bar"><i></i><i></i><i></i><span style="margin-left:8px">bonsai · live dashboard</span></div><div class="ab-shot-vp" id="ab-shot-vp"></div></div>'+
+'<div class="ab-shot ab-rv" id="ab-shot"><div class="ab-shot-bar"><i></i><i></i><i></i><span style="margin-left:8px">bonsai · live dashboard</span></div><div class="ab-shot-vp" id="ab-shot-vp"><img src="img/dashboard.jpg" alt="BONSAI dashboard" style="display:block;width:100%;height:auto"></div></div>'+
 '<div class="ab-tag ab-rv"><span>DESIGN</span><span>BUILD</span><span>HOLD</span><span>LIVE</span></div>'+
 '<h1 class="ab-h ab-rv">Build it. Hold it.<br><span class="ab-g">Run it live.</span></h1>'+
 '<p class="ab-p ab-rv">BONSAI is a privately held company with two divisions: a design-and-build studio that makes client-owned systems, and a Finance &amp; Equity division that manages a portfolio of digital assets on the XRP Ledger and LUMA Network.</p>'+
@@ -3253,6 +3253,7 @@ function showDash(){var done=false;forcing=true;document.querySelectorAll("aside
 function goTarget(t,from){
   from.close();
   if(t==="@ln"){pageMap.ln.open();return;}
+  if(t==="@br"){pageMap.br.open();return;}
   if(t==="@about"){pageMap.ab.open();return;}
   if(t==="@bw"){var b=document.querySelector("[data-bw]");if(b)b.click();return;}
   if(t.indexOf("@docs")===0){var slug=t.split("/")[1];var d=document.querySelector("[data-bwd]");if(window.__bdOpen){window.__bdOpen(slug||null);}else if(d)d.click();return;}
@@ -3284,7 +3285,7 @@ function mk(o){
       root.classList.add("ab-on");document.body.classList.add(o.prefix+"-open");sc.scrollTop=0;root.querySelectorAll(".ab-rv").forEach(function(el){io.observe(el)});revealVisible();setTimeout(revealVisible,350);setTimeout(revealVisible,1200);},
     close:function(){root.classList.remove("ab-on");document.body.classList.remove(o.prefix+"-open");},
     isOn:function(){return root.classList.contains("ab-on")}};
-  pageList.push(api);pageMap[o.prefix==="ab"?"ab":"ln"]=api;return api;
+  pageList.push(api);pageMap[o.prefix]=api;return api;
 }
 function count(el){var to=+el.getAttribute("data-n"),suf=el.getAttribute("data-s")||"",t0=null;
   if(matchMedia("(prefers-reduced-motion:reduce)").matches){el.textContent=to+suf;return;}
@@ -3297,9 +3298,60 @@ var LUMAP=mk({id:"ln-root",prefix:"ln",attr:"data-ln",label:"LUMA Network",title
   nav:[["overview","Overview"],["network","Network"],["token","LUMA coin"],["catalog","Catalog"],["minted","Mainnet tokens"],["starsky","Starsky"],["bridge","Bridge"],["nodes","Nodes"],["library","White paper"]],
   last:"contact",cta:'<a class="cta" href="https://lumanetwork.org" target="_blank" rel="noopener">lumanetwork.org ↗</a>',html:LN});
 
+
+var BRH=''+
+'<style>.br-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:28px}.br-c{border:1px solid #12241F;background:#070F0C;border-radius:16px;padding:20px}.br-c h3{margin:0 0 10px;font-size:15px;color:#E8F1ED}.br-in{width:100%;box-sizing:border-box;background:#030705;border:1px solid #1C362E;border-radius:10px;color:#E8F1ED;padding:11px 12px;font:14px ui-monospace,monospace;margin:6px 0 12px}.br-in:focus{outline:none;border-color:#34d399}.br-l{font-size:11px;letter-spacing:.08em;color:#5C7770;text-transform:uppercase}.br-o{font:13px ui-monospace,monospace;color:#E8F1ED;word-break:break-all;background:#030705;border:1px solid #12241F;border-radius:10px;padding:12px;margin-top:8px}.br-r{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid #12241F;font-size:13px}.br-r span:first-child{color:#5C7770}.br-r span:last-child{color:#E8F1ED;text-align:right;word-break:break-all}.br-d{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5C7770;margin-right:8px}.br-d.up{background:#34d399}.br-d.dn{background:#f87171}.br-d.wn{background:#f5b042}.br-sel{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}.br-sel button{border:1px solid #1C362E;background:#030705;color:#A1B8B1;border-radius:999px;padding:7px 14px;font-size:12px;cursor:pointer}.br-sel button.on{background:rgba(52,211,153,.14);border-color:#34d399;color:#34d399}.br-ln{display:grid;grid-template-columns:1.1fr 1.6fr 1.6fr .8fr;gap:10px;padding:12px 0;border-bottom:1px solid #12241F;font-size:12.5px;align-items:center;word-break:break-all}.br-ln.h{color:#5C7770;font-size:11px;letter-spacing:.08em;text-transform:uppercase}@media(max-width:767px){.br-ln{grid-template-columns:1fr 1fr}.br-ln.h{display:none}}</style>'+
+'<section class="ab-s ab-hero solid" id="br-top"><div class="ab-w"><div class="ab-tag ab-rv"><span>BONSAI BRIDGE</span><span>XRPL ⇄ LUMA</span></div>'+
+'<h1 class="ab-h ab-rv">Move BONSAI between<br><span class="ab-g">XRPL and LUMA.</span></h1>'+
+'<p class="ab-p ab-rv">The Bonsai Bridge carries BONSAI, LOVE, AIX and UnionCoin between the XRP Ledger and LUMA mainnet. It uses the bridge relayer on the LUMA node: you send a payment with a memo, the relayer pays out on the other side. Nothing on this page asks for a seed or key.</p>'+
+'<div class="ab-btns ab-rv"><button class="ab-b" data-jump="status">Live bridge status</button><button class="ab-b o" data-jump="send">Build a transfer memo</button></div></div></section>'+
+'<section class="ab-s" id="br-status"><div class="ab-w"><p class="ab-k ab-rv">LIVE STATUS</p><h2 class="ab-h2 ab-rv">Read from the node.</h2>'+
+'<div class="br-g ab-rv"><div class="br-c"><h3><span class="br-d" id="br-dot"></span><span id="br-st">Connecting to the LUMA node…</span></h3><div id="br-feed"><div class="br-r"><span>Source</span><span id="br-src">—</span></div></div></div>'+
+'<div class="br-c"><h3>Vaults</h3><div id="br-vaults"><div class="br-r"><span>LUMA vault</span><span>Ld7JeXL2eu3u41BjmPgJaovX2oUkgggxxT</span></div><div class="br-r"><span>XRPL bridge wallet</span><span>rphatRpwXcPAo7CVm46dC78JAQ6kLMqb2M</span></div></div><p class="ab-p" style="font-size:12px;margin:12px 0 0">Vault addresses above are the saved defaults. The live feed overrides them when the operator publishes different ones.</p></div></div></div></section>'+
+'<section class="ab-s" id="br-lanes"><div class="ab-w"><p class="ab-k ab-rv">LANES</p><h2 class="ab-h2 ab-rv">Four tokens, two ledgers.</h2>'+
+'<div class="br-c ab-rv" style="margin-top:24px" id="br-lt"></div></div></section>'+
+'<section class="ab-s" id="br-send"><div class="ab-w"><p class="ab-k ab-rv">TRANSFER</p><h2 class="ab-h2 ab-rv">Estimate and build your memo.</h2>'+
+'<div class="br-g ab-rv"><div class="br-c"><h3>1 · Choose</h3><div class="br-l">Token</div><div class="br-sel" id="br-tk"></div><div class="br-l">Direction</div><div class="br-sel" id="br-dir"><button data-d="x2l" class="on">XRPL → LUMA</button><button data-d="l2x">LUMA → XRPL</button></div><div class="br-l">Amount</div><input class="br-in" id="br-amt" inputmode="decimal" placeholder="1000"><div class="br-l" id="br-al">Your LUMA address (L…)</div><input class="br-in" id="br-addr" placeholder="L…" autocomplete="off" spellcheck="false"><div id="br-tagw" style="display:none"><div class="br-l">Destination tag (optional)</div><input class="br-in" id="br-tag" inputmode="numeric" placeholder="optional"></div></div>'+
+'<div class="br-c"><h3>2 · Send</h3><div id="br-est"></div><div class="br-l" style="margin-top:14px">Pay to</div><div class="br-o" id="br-to">—</div><div class="br-l" style="margin-top:14px">Memo type</div><div class="br-o">luma-bridge</div><div class="br-l" style="margin-top:14px">Memo data</div><div class="br-o" id="br-memo">—</div><div class="ab-btns" style="margin-top:14px;justify-content:flex-start"><button class="ab-b o" id="br-cp">Copy memo data</button><a class="ab-b o" href="https://starsky-luma.org" target="_blank" rel="noopener">Open Starsky ↗</a></div><p class="ab-p" style="font-size:12px;margin:12px 0 0">Send the payment from your own wallet (Starsky or any wallet that supports memos). Add the token trust line on the destination side first.</p></div></div></div></section>'+
+'<section class="ab-s" id="br-how"><div class="ab-w"><p class="ab-k ab-rv">HOW IT WORKS</p><h2 class="ab-h2 ab-rv">Lock, pay out, no minting.</h2>'+
+'<div class="br-g ab-rv"><div class="br-c"><h3>XRPL → LUMA</h3><p class="ab-p" style="font-size:13px">Pay the token to the XRPL bridge wallet with memo <b>luma:&lt;your L address&gt;</b>. The relayer pays the same token from the LUMA vault, less the fee, with your XRPL transaction id in the payout memo.</p></div><div class="br-c"><h3>LUMA → XRPL</h3><p class="ab-p" style="font-size:13px">Pay the token to the LUMA vault with memo <b>xrpl:&lt;your r address&gt;[:tag]</b>. The relayer pays the token from the XRPL side, less the fee. Your XRPL account must already hold a trust line.</p></div><div class="br-c"><h3>Safety</h3><p class="ab-p" style="font-size:13px">Tokens are never minted by the bridge: it moves liquidity that is pre-filled in the vaults. The operator sets fees and limits, and can pause the bridge. Check the status above before sending.</p></div></div></div></section>'+
+'<section class="ab-s" id="br-node"><div class="ab-w"><p class="ab-k ab-rv">NODE SETUP</p><h2 class="ab-h2 ab-rv">Add the BONSAI lane on the LUMA node.</h2>'+
+'<p class="ab-p ab-rv">Done once by the node operator, in the node control panel under Bridge. These are the values to enter. This page only reads the bridge; it cannot change the node.</p>'+
+'<div class="br-c ab-rv" style="margin-top:20px"><div class="br-r"><span>Lane</span><span>BONSAI ⇄ BONSAI</span></div><div class="br-r"><span>XRPL issuer</span><span>r3TWS5XpLUTSA2zeXzRZoQshzc26CwjUyu</span></div><div class="br-r"><span>LUMA issuer</span><span>L5Lqh7CmbRBwuFxApdj8Xpv3Stzg37UTao</span></div><div class="br-r"><span>LUMA vault</span><span>Ld7JeXL2eu3u41BjmPgJaovX2oUkgggxxT</span></div><div class="br-r"><span>XRPL vault</span><span>rphatRpwXcPAo7CVm46dC78JAQ6kLMqb2M</span></div><div class="br-r"><span>Fee</span><span>100 bps (1%) default</span></div><div class="br-r"><span>Limits</span><span>operator choice: min / max / daily</span></div><div class="br-r"><span>Then</span><span>fund both vaults with BONSAI, press Enable</span></div></div></div></section>'+
+'<div class="ab-foot"><div class="ab-w"><div>Bonsai Bridge reads the public bridge feed of the LUMA node. Fees, limits and lane availability are set by the node operator and may change. Nothing here is investment, legal or tax advice.</div></div></div>';
+var BRP=mk({id:"br-root",prefix:"br",attr:"data-br",label:"Bonsai Bridge",title:"BRIDGE",nav:[["status","Status"],["lanes","Lanes"],["send","Transfer"],["how","How it works"],["node","Node setup"]],last:"node",cta:'<a class="cta" data-go="@ln">LUMA Network</a>',html:BRH});
+(function(){var R=BRP.root,$=function(i){return R.querySelector("#"+i)};
+var LANES=[{k:"BONSAI",x:"r3TWS5XpLUTSA2zeXzRZoQshzc26CwjUyu",l:"L5Lqh7CmbRBwuFxApdj8Xpv3Stzg37UTao"},{k:"LOVE",x:"",l:"LKLK7zjVEZ4KJw2in6ceeyKrzggS8Pmnvo"},{k:"AIX",x:"",l:"L2DGSboPXo3M1NKzDgWeQtj26QHNwLwWHY"},{k:"UNION",x:"",l:"L2YGdChvLRq8mses2dTB7e89dJXAmobS3t"}];
+var ST={feed:null,tok:"BONSAI",dir:"x2l",lv:"Ld7JeXL2eu3u41BjmPgJaovX2oUkgggxxT",xv:"rphatRpwXcPAo7CVm46dC78JAQ6kLMqb2M"};
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function rules(k){var s=ST.feed&&(ST.feed.snap||ST.feed),a=s&&s.assets&&(s.assets[k]||s.assets[k.toUpperCase()]);return a||null}
+function laneOn(k){var f=ST.feed;if(!f)return null;var s=f.snap||f,tl=s.tokenLanes||{};var has=Object.keys(tl).some(function(n){return n.toUpperCase()===k||String((tl[n]||{}).luma||"").toUpperCase()===k});var a=rules(k);if(a&&a.on===false)return false;return has||!!a}
+function lanes(){var h='<div class="br-ln h"><div>Token</div><div>XRPL issuer</div><div>LUMA issuer</div><div>Lane</div></div>';LANES.forEach(function(L){var on=laneOn(L.k),tl=ST.feed&&(ST.feed.snap||ST.feed).tokenLanes||{},xi=L.x;Object.keys(tl).forEach(function(n){if(n.toUpperCase()===L.k&&tl[n]&&tl[n].xrplIssuer)xi=tl[n].xrplIssuer});h+='<div class="br-ln"><div><b>'+L.k+'</b></div><div>'+(xi?esc(xi):"from the operator feed")+'</div><div>'+esc(L.l)+'</div><div>'+(on===null?'<span class="br-d"></span>unknown':on?'<span class="br-d up"></span>on':'<span class="br-d wn"></span>not enabled')+'</div></div>'});$("br-lt").innerHTML=h}
+function status(msg,cls){$("br-st").textContent=msg;$("br-dot").className="br-d "+(cls||"")}
+function feed(){var f=ST.feed;if(!f)return;var rows=[];function r(a,b){rows.push('<div class="br-r"><span>'+esc(a)+'</span><span>'+esc(b)+'</span></div>')}
+var alive=f.alive&&!f.paused&&f.enabled;
+if(f.enabled===false)status("Bridge switched off by the operator","dn");else if(f.paused)status("Bridge paused","dn");else if(alive)status(f.backed===false?"Online · backing problem":"Online · vaults backed",f.backed===false?"wn":"up");else status("Relayer not reporting","wn");
+r("Source",ST.src||"—");if(f.lumaVault){ST.lv=f.lumaVault;r("LUMA vault",f.lumaVault)}if(f.xrplVault){ST.xv=f.xrplVault;r("XRPL vault",f.xrplVault)}
+var a=rules(ST.tok);if(a){r(ST.tok+" fee",(a.feeBps/100).toFixed(2)+"%");if(a.min!=null)r("Min / max",a.min+" / "+a.max);if(a.daily)r("Daily limit",a.daily)}
+$("br-feed").innerHTML=rows.join("");$("br-vaults").innerHTML='<div class="br-r"><span>LUMA vault</span><span>'+esc(ST.lv)+'</span></div><div class="br-r"><span>XRPL bridge wallet</span><span>'+esc(ST.xv)+'</span></div>';lanes();calc()}
+var HOSTS=["https://luma-node.aixalpha.workers.dev","https://node.starsky-luma.org","https://node.lumanetwork.org"];
+async function load(){status("Connecting to the LUMA node…","");for(var i=0;i<HOSTS.length;i++){try{var ac=new AbortController(),tm=setTimeout(function(){ac.abort()},9000);var res=await fetch(HOSTS[i]+"/panel/main/api/public/bridge",{cache:"no-store",signal:ac.signal});clearTimeout(tm);if(!res.ok)throw 0;var j=await res.json();ST.feed=j;ST.src=HOSTS[i].replace("https://","");feed();return}catch(e){}}
+status("Could not read the bridge feed","dn");var m=/github\.io|localhost|127\.0\.0\.1/.test(location.hostname)?"All three nodes were unreachable. Try again shortly.":"This preview blocks outside connections. Open the live site (thecreator715.github.io/Bonsaiequity) to see live status.";$("br-feed").innerHTML='<div class="br-r"><span>Note</span><span>'+m+'</span></div>';lanes()}
+function tk(){$("br-tk").innerHTML=LANES.map(function(L){return'<button data-t="'+L.k+'"'+(L.k===ST.tok?' class="on"':'')+'>'+L.k+'</button>'}).join("")}
+function calc(){var amt=parseFloat($("br-amt").value),a=rules(ST.tok),bps=a&&a.feeBps!=null?a.feeBps:100,minFee=(a&&a.minFee)||0,x2l=ST.dir==="x2l";
+var addr=$("br-addr").value.trim(),tag=$("br-tag").value.trim(),ok=false,memo="—";
+if(x2l){ok=/^[LT][1-9A-HJ-NP-Za-km-z]{24,34}$/.test(addr);if(ok)memo="luma:"+addr}else{ok=/^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(addr)&&(!tag||/^\d{1,10}$/.test(tag));if(ok)memo="xrpl:"+addr+(tag?":"+tag:"")}
+$("br-to").textContent=x2l?ST.xv:ST.lv;$("br-memo").textContent=memo;$("br-memo").style.color=ok?"#E8F1ED":"#5C7770";
+var h="";if(amt>0){var fee=Math.max(+(amt*bps/1e4).toFixed(6),minFee),net=Math.max(0,Math.floor((amt-fee)*1e6+1e-7)/1e6);h+='<div class="br-r"><span>You send</span><span>'+amt+" "+ST.tok+'</span></div><div class="br-r"><span>Fee ('+(bps/100).toFixed(2)+'%'+(a?'':' default')+')</span><span>'+fee+'</span></div><div class="br-r"><span>You receive</span><span>'+net+" "+ST.tok+" on "+(x2l?"LUMA":"XRPL")+'</span></div>';if(a&&a.min!=null&&amt<a.min)h+='<div class="br-r"><span style="color:#f5b042">Below minimum</span><span>'+a.min+'</span></div>';if(a&&a.max!=null&&amt>a.max)h+='<div class="br-r"><span style="color:#f5b042">Above maximum</span><span>'+a.max+'</span></div>'}else h='<div class="br-r"><span>Enter an amount</span><span></span></div>';
+if(addr&&!ok)h+='<div class="br-r"><span style="color:#f5b042">Address</span><span>'+(x2l?"needs an L… LUMA address":"needs an r… XRPL address")+'</span></div>';$("br-est").innerHTML=h}
+R.addEventListener("click",function(e){var t=e.target.closest("[data-t]");if(t){ST.tok=t.getAttribute("data-t");tk();feed();return}var d=e.target.closest("[data-d]");if(d){ST.dir=d.getAttribute("data-d");$("br-dir").querySelectorAll("button").forEach(function(b){b.classList.toggle("on",b===d)});$("br-al").textContent=ST.dir==="x2l"?"Your LUMA address (L…)":"Your XRPL address (r…)";$("br-addr").placeholder=ST.dir==="x2l"?"L…":"r…";$("br-tagw").style.display=ST.dir==="l2x"?"block":"none";calc();return}
+if(e.target.id==="br-cp"){var m=$("br-memo").textContent;if(m&&m!=="—"){try{navigator.clipboard.writeText(m);e.target.textContent="Copied"}catch(x){}setTimeout(function(){e.target.textContent="Copy memo data"},1400)}}});
+["br-amt","br-addr","br-tag"].forEach(function(i){$(i).addEventListener("input",calc)});
+tk();lanes();calc();var first=true,o=BRP.open;BRP.open=function(){o();if(first){first=false;load()}};})();
+
 var ICON='<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4 text-[#5C7770]" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>';
 function mountShot(){var vp=document.getElementById("ab-shot-vp");if(!vp||vp.firstChild)return;var u=location.href.split("#")[0];u+=(u.indexOf("?")>=0?"&":"?")+"embed=1";var f=document.createElement("iframe");f.src=u;f.setAttribute("tabindex","-1");f.setAttribute("aria-hidden","true");f.title="Live dashboard";vp.appendChild(f);function fit(){var w=vp.clientWidth||1000,s=w/1280;f.style.transform="scale("+s+")";vp.style.height=Math.round(800*s)+"px"}fit();window.addEventListener("resize",fit);setTimeout(fit,300)}
-function hook(){mountShot();
+function hook(){
   document.querySelectorAll("aside nav button").forEach(function(b){
     if(!b.__abHooked&&/^\s*About\s*$/.test(b.textContent)){b.__abHooked=true;b.setAttribute("data-ab","1");b.addEventListener("click",function(){setTimeout(function(){ABOUT.open()},0)});}
   });
@@ -3311,13 +3363,21 @@ function hook(){mountShot();
     b.addEventListener("click",function(){LUMAP.open()});
     about.parentNode.insertBefore(b,about);
   });
+  document.querySelectorAll("nav").forEach(function(nav){
+    if(nav.querySelector("[data-br]"))return;
+    var about=null;nav.querySelectorAll("button").forEach(function(b){if(/^\s*About\s*$/.test(b.textContent))about=b;});
+    if(!about)return;
+    var b=document.createElement("button");b.setAttribute("data-br","1");b.type="button";b.className=about.className;b.innerHTML=ICON+"Bonsai Bridge";
+    b.addEventListener("click",function(){BRP.open()});
+    about.parentNode.insertBefore(b,about);
+  });
 }
 new MutationObserver(hook).observe(document.body,{childList:true,subtree:true});hook();
 document.addEventListener("click",function(e){
   var btn=e.target&&e.target.closest?e.target.closest("button"):null;
   if(forcing||!btn||!btn.closest("aside,nav")||btn.closest(".abr"))return;
   pageList.forEach(function(p){
-    var own=(p===ABOUT&&/^\s*About\s*$/.test(btn.textContent))||(p===LUMAP&&btn.hasAttribute("data-ln"));
+    var own=(p===ABOUT&&/^\s*About\s*$/.test(btn.textContent))||(p===LUMAP&&btn.hasAttribute("data-ln"))||(p===BRP&&btn.hasAttribute("data-br"));
     if(p.isOn()&&!own)p.close();
   });
 },true);
