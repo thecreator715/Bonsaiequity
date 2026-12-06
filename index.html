@@ -1,15 +1,20 @@
 <!doctype html><html><head><script>(function(){
 var NET="xrpl";try{NET=localStorage.getItem("bonsai_net")==="luma"?"luma":"xrpl"}catch(e){}
 try{if(/[?&]net=luma/.test(location.search))NET="luma";else if(/[?&]net=xrpl/.test(location.search))NET="xrpl"}catch(e){}
-var NODES=["wss://node.starsky-luma.org","wss://node.lumanetwork.org"];
+var NODES=["wss://node.starsky-luma.org","wss://luma-node.aixalpha.workers.dev"];
 try{var o=localStorage.getItem("bonsai_luma_node");if(o)NODES=[o]}catch(e){}
 window.__BONSAI_NET=NET;window.__LUMA_NODES=NODES;
 // XRPL address <-> LUMA ledger account (same 20-byte ID, shown as r-address by the node)
-window.__LUMA_MAP=[["r3TWS5XpLUTSA2zeXzRZoQshzc26CwjUyu","rQf1oGMAWkAfCpGmiVkVEri4NgdPzn8FdF"]];
+window.__LUMA_MAP=[["r3TWS5XpLUTSA2zeXzRZoQshzc26CwjUyu","rQf1oGMAWkAfCpGmiVkVEri4NgdPzn8FdF"],["rMxCKbEDwqr76QuheSUMdEGf4B9xJ8m5De","rBKJCkudAAxM4YuP1rs6FqtK9GwzQv8epC"]];
+// currency codes: XRPL name -> LUMA name (native coin is LUMA in requests; RLUSD bridges 1:1 with USD)
+window.__LUMA_CUR=[["XRP","LUMA"],["524C555344000000000000000000000000000000","USD"]];
+try{var dc=JSON.parse(localStorage.getItem("bonsai_luma_cur")||"[]");dc.forEach(function(p){window.__LUMA_CUR.push(p)})}catch(e){}
 if(NET!=="luma")return;
 window.__BONSAI_WS_NODES=NODES;
 var M=window.__LUMA_MAP;
-function tx(s,dir){if(typeof s!=="string")return s;for(var i=0;i<M.length;i++){var a=M[i][dir],b=M[i][1-dir];if(s.indexOf(a)>=0)s=s.split(a).join(b)}return s}
+function tx(s,dir){if(typeof s!=="string")return s;for(var i=0;i<M.length;i++){var a=M[i][dir],b=M[i][1-dir];if(s.indexOf(a)>=0)s=s.split(a).join(b)}
+  var C=window.__LUMA_CUR;for(var j=0;j<C.length;j++){var x=C[j][dir],y=C[j][1-dir];if(x===y)continue;var re=new RegExp('("(?:currency|Currency)"\\s*:\\s*")'+x+'"',"g");s=s.replace(re,'$1'+y+'"')}
+  return s}
 // HTTP RPC to public XRPL nodes would return XRPL data: fail fast so the app uses the LUMA WebSocket
 var HOSTS=/xrplcluster\.com|xrpl\.ws|xrpl\.link|s1\.ripple\.com|s2\.ripple\.com/;
 var F=window.fetch;
@@ -2831,7 +2836,7 @@ if(m){var t0=setInterval(function(){if(document.querySelector("[data-bwd]")){cle
 })();
 </script>
 <script>(function(){
-var NET=window.__BONSAI_NET||"xrpl",NODES=window.__LUMA_NODES||["wss://node.starsky-luma.org"];
+var NET=window.__BONSAI_NET||"xrpl",NODES=window.__LUMA_NODES||["wss://node.starsky-luma.org","wss://luma-node.aixalpha.workers.dev"];
 var AL="rpshnaf39wBUDNEGHJKLM4PQRST7VWXYZ2bcdeCg65jkm8oFqi1tuvAxyz";
 function b58d(s){var n=0n;for(var i=0;i<s.length;i++){var k=AL.indexOf(s[i]);if(k<0)return null;n=n*58n+BigInt(k)}var h=n.toString(16);if(h.length%2)h="0"+h;var a=[];for(var j=0;j<h.length;j+=2)a.push(parseInt(h.substr(j,2),16));while(a.length<25)a.unshift(0);return a}
 function b58e(a){var n=0n;a.forEach(function(x){n=n*256n+BigInt(x)});var o="";while(n>0n){o=AL[Number(n%58n)]+o;n/=58n}for(var i=0;i<a.length&&a[i]===0;i++)o="r"+o;return o}
@@ -2867,46 +2872,65 @@ var body=root.querySelector("#ld-body"),dot=root.querySelector("#ld-dot"),st=roo
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function fmt(n,d){if(n===null||n===undefined||isNaN(n))return"n/a";return Number(n).toLocaleString("en-US",{maximumFractionDigits:d===undefined?2:d})}
 function name(c){if(!c)return"";if(c.length===40){var t="";for(var i=0;i<40;i+=2){var v=parseInt(c.substr(i,2),16);if(!v)break;t+=String.fromCharCode(v)}return t||c}return c}
-var seq=1;
-function conn(url){return new Promise(function(res,rej){var w=new WebSocket(url),t=setTimeout(function(){try{w.close()}catch(e){}rej(new Error("connect timeout"))},7000);w.onopen=function(){clearTimeout(t);res(w)};w.onerror=function(){clearTimeout(t);rej(new Error("connect failed"))}})}
-async function session(){var last=null;for(var i=0;i<NODES.length;i++){try{var w=await conn(NODES[i]);return{w:w,url:NODES[i]}}catch(e){last=e}}throw last||new Error("no node reachable")}
-function ask(w,cmd,p){return new Promise(function(res,rej){var id=seq++,t=setTimeout(function(){w.removeEventListener("message",h);rej(new Error(cmd+" timeout"))},9000);function h(e){var d;try{d=JSON.parse(e.data)}catch(x){return}if(d.id!==id)return;clearTimeout(t);w.removeEventListener("message",h);if(d.status==="success"||(d.result&&d.result.status==="success"))res(d.result||d);else{var er=new Error(d.error_message||d.error||"error");er.code=d.error;rej(er)}}w.addEventListener("message",h);var m={id:id,command:cmd};for(var k in p)m[k]=p[k];w.send(JSON.stringify(m))})}
-async function lines(w,acct,peer){var out=[],mk;for(var i=0;i<4;i++){var p={account:acct,ledger_index:"validated",limit:400};if(peer)p.peer=peer;if(mk)p.marker=mk;var r=await ask(w,"account_lines",p);out=out.concat(r.lines||[]);mk=r.marker;if(!mk)break}return out}
+var seq=1,USD_ISS="rBKJCkudAAxM4YuP1rs6FqtK9GwzQv8epC";
+var HTTPB=["https://node.starsky-luma.org","https://luma-node.aixalpha.workers.dev"];
+function conn(url){return new Promise(function(res,rej){var w;try{w=new WebSocket(url)}catch(e){return rej(new Error("WebSocket blocked: "+e.message))}var t=setTimeout(function(){try{w.close()}catch(e){}rej(new Error("connect timeout"))},8000);w.onopen=function(){clearTimeout(t);res(w)};w.onerror=function(){clearTimeout(t);rej(new Error("connect failed"))}})}
+function wsask(w,cmd,p){return new Promise(function(res,rej){var id=seq++,t=setTimeout(function(){w.removeEventListener("message",h);rej(new Error(cmd+" timeout"))},10000);function h(e){var d;try{d=JSON.parse(e.data)}catch(x){return}if(d.id!==id)return;clearTimeout(t);w.removeEventListener("message",h);if(d.status==="success"||(d.result&&d.result.status==="success"))res(d.result||d);else{var er=new Error(d.error_message||d.error||"error");er.code=d.error;rej(er)}}w.addEventListener("message",h);var m={id:id,command:cmd};for(var k in p)m[k]=p[k];w.send(JSON.stringify(m))})}
+function httpask(base,cmd,p){var ctl=new AbortController(),t=setTimeout(function(){ctl.abort()},10000);return fetch(base,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({method:cmd,params:[p||{}]}),signal:ctl.signal}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}).then(function(d){var r=d.result||d;if(r.status==="success")return r;var er=new Error(r.error_message||r.error||"error");er.code=r.error;throw er})}
+// transport: WebSocket on the first reachable node, else JSON-RPC over HTTPS
+async function session(){var errs=[];for(var i=0;i<NODES.length;i++){try{var w=await conn(NODES[i]);return{kind:"ws",w:w,label:NODES[i].replace("wss://",""),ask:function(w){return function(c,p){return wsask(w,c,p)}}(w),close:function(w){return function(){try{w.close()}catch(e){}}}(w)}}catch(e){errs.push(NODES[i].replace("wss://","")+": "+e.message)}}
+  for(var j=0;j<HTTPB.length;j++){try{await httpask(HTTPB[j],"server_info",{});return{kind:"http",label:HTTPB[j].replace("https://","")+" (HTTPS)",ask:function(b){return function(c,p){return httpask(b,c,p)}}(HTTPB[j]),close:function(){}}}catch(e){errs.push(HTTPB[j].replace("https://","")+" HTTPS: "+e.message)}}
+  var er=new Error(errs.join(" · "));er.all=true;throw er}
+async function getPub(path){for(var i=0;i<HTTPB.length;i++){try{var r=await fetch(HTTPB[i]+"/panel/main/api/public/"+path,{headers:{Accept:"application/json"}});if(r.ok)return await r.json()}catch(e){}}return null}
+async function lines(S,acct,peer){var out=[],mk;for(var i=0;i<4;i++){var p={account:acct,ledger_index:"validated",limit:400};if(peer)p.peer=peer;if(mk)p.marker=mk;var r=await S.ask("account_lines",p);out=out.concat(r.lines||[]);mk=r.marker;if(!mk)break}return out}
+function pool(am){if(!am)return null;var a=am.amount,b=am.amount2;function v(x){return typeof x==="string"?Number(x)/1e6:Number(x.value)}return{a:a,b:b,va:v(a),vb:v(b),na:typeof a==="string"}}
+async function amm(S,asset,asset2){try{return pool((await S.ask("amm_info",{asset:asset,asset2:asset2,ledger_index:"validated"})).amm)}catch(e){if(e.code==="actNotFound"||e.code==="ammNotFound"||/not found|malformed/i.test(e.message||""))return null;throw e}}
 var busy=false;
 async function load(){if(busy)return;busy=true;dot.className="ld-dot";st.textContent="Connecting…";
  try{
-  var S=await session(),w=S.w;
-  var si=(await ask(w,"server_info",{})).info||{},vl=si.validated_ledger||{};
-  var lg=(await ask(w,"ledger",{ledger_index:"validated"})).ledger||{};
+  var S=await session();
+  var si=(await S.ask("server_info",{})).info||{},vl=si.validated_ledger||{};
+  var lg=(await S.ask("ledger",{ledger_index:"validated"})).ledger||{};
   var coins=lg.total_coins?Number(lg.total_coins)/1e6:null;
-  var genR=await toR(GEN),gen=null;try{gen=(await ask(w,"account_info",{account:genR,ledger_index:"validated"})).account_data}catch(e){}
-  var cards=[];
+  var genR=await toR(GEN),gen=null;try{gen=(await S.ask("account_info",{account:genR,ledger_index:"validated"})).account_data}catch(e){}
+  // LUMA price: LUMA/USD pool
+  var lp=null;try{lp=await amm(S,{currency:"LUMA"},{currency:"USD",issuer:USD_ISS})}catch(e){}
+  var lumaUsd=null;if(lp){var lm_=lp.na?lp.va:lp.vb,usd=lp.na?lp.vb:lp.va;lumaUsd=lm_?usd/lm_:null}
+  var cards=[],curMap=[];
   for(var i=0;i<TOK.length;i++){var T=TOK[i],c={t:T,err:null};
     try{c.r=await toR(T.l);
-      var gb=await ask(w,"gateway_balances",{account:c.r,ledger_index:"validated"});
+      var gb=await S.ask("gateway_balances",{account:c.r,ledger_index:"validated"});
       c.ob=gb.obligations||{};var codes=Object.keys(c.ob);c.code=codes[0]||null;c.supply=c.code?Number(c.ob[c.code]):null;
-      var hl=await lines(w,c.r);c.holders=hl.filter(function(x){return Number(x.balance)!==0}).length;
-      var gl=[];try{gl=await lines(w,genR,c.r)}catch(e){}c.gen=gl.length?Number(gl[0].balance):null;
-      if(c.code){try{var am=(await ask(w,"amm_info",{asset:{currency:"XRP"},asset2:{currency:c.code,issuer:c.r},ledger_index:"validated"})).amm;
-          var xa=Number(typeof am.amount==="string"?am.amount:am.amount2)/1e6,ta=Number((typeof am.amount==="string"?am.amount2:am.amount).value);c.pool={lum:xa,tok:ta,px:ta?xa/ta:null}}catch(e){c.pool=null}}
+      var hl=await lines(S,c.r);c.holders=hl.filter(function(x){return Number(x.balance)!==0}).length;
+      var gl=[];try{gl=await lines(S,genR,c.r)}catch(e){}c.gen=gl.length?Number(gl[0].balance):null;
+      if(c.code){var asset={currency:c.code,issuer:c.r};
+        try{var p1=await amm(S,{currency:"LUMA"},asset);if(p1){var lum=p1.na?p1.va:p1.vb,tok=p1.na?p1.vb:p1.va;c.pool={lum:lum,tok:tok,px:tok?lum/tok:null}}}catch(e){}
+        if(!c.pool){try{var p2=await amm(S,{currency:"USD",issuer:USD_ISS},asset);if(p2){var aU=typeof p2.a==="object"&&p2.a.currency==="USD",us=aU?p2.va:p2.vb,tk=aU?p2.vb:p2.va;c.poolUsd={usd:us,tok:tk,px:tk?us/tk:null}}}catch(e){}}
+        if(T.n==="BONSAI"&&c.code!=="424F4E5341490000000000000000000000000000")curMap.push(["424F4E5341490000000000000000000000000000",c.code])}
     }catch(e){c.err=e.message}
     cards.push(c)}
-  w.close();
+  if(curMap.length){try{localStorage.setItem("bonsai_luma_cur",JSON.stringify(curMap));if(window.__LUMA_CUR&&!window.__LUMA_CUR.some(function(p){return p[1]===curMap[0][1]}))window.__LUMA_CUR.push(curMap[0])}catch(e){}}
+  S.close();
+  var pub=await getPub("network"),pst=await getPub("status");
   var burned=coins===null?null:10000000000-coins;
   var h='<div class="ld-g">'+
    k("Ledger","#"+fmt(vl.seq,0),si.complete_ledgers?("range "+esc(si.complete_ledgers)):"validated")+
-   k("Network ID",fmt(si.network_id,0),"Mainnet")+
+   k("LUMA price",lumaUsd===null?"n/a":"$"+fmt(lumaUsd,4),lp?"LUMA/USD pool":"no LUMA/USD pool read")+
    k("LUMA supply",fmt(coins,0),"after burns")+
    k("Burned",fmt(burned,6),"fees burned since genesis")+'</div>'+
-   '<div class="ld-sec"><h2>BONSAI TOKENS ON LUMA MAINNET</h2><div class="ld-t">'+cards.map(card).join("")+'</div></div>'+
-   '<div class="ld-sec"><h2>GENESIS WALLET</h2><div class="ld-c"><div class="ld-r"><span>Address</span><span class="ld-m">'+GEN+'</span></div><div class="ld-r"><span>LUMA balance</span><span>'+(gen?fmt(Number(gen.Balance)/1e6,2)+" LUMA":"n/a")+'</span></div></div></div>';
-  body.innerHTML=h;dot.className="ld-dot ok";st.textContent="Live · "+S.url.replace("wss://","")+" · "+new Date().toLocaleTimeString();
- }catch(e){body.innerHTML='<div class="ld-err"><b>Could not read the LUMA node.</b><br>'+esc(e.message)+'. No numbers are shown rather than guessed. Check that '+esc(NODES.join(" or "))+' is reachable and try Refresh.</div>';dot.className="ld-dot bad";st.textContent="Offline"}
+   '<div class="ld-sec"><h2>BONSAI TOKENS ON LUMA MAINNET</h2><div class="ld-t">'+cards.map(function(c){return card(c,lumaUsd)}).join("")+'</div></div>'+
+   '<div class="ld-sec"><h2>GENESIS WALLET</h2><div class="ld-c"><div class="ld-r"><span>Address</span><span class="ld-m">'+GEN+'</span></div><div class="ld-r"><span>LUMA balance</span><span>'+(gen?fmt(Number(gen.Balance)/1e6,2)+" LUMA":"n/a")+'</span></div></div></div>'+
+   '<div class="ld-sec"><h2>NETWORK</h2><div class="ld-c"><div class="ld-r"><span>Network ID</span><span>'+fmt(si.network_id,0)+'</span></div><div class="ld-r"><span>Server state</span><span>'+esc(si.server_state||"n/a")+'</span></div><div class="ld-r"><span>Version</span><span>'+esc(si.build_version||"n/a")+'</span></div><div class="ld-r"><span>Base fee</span><span>'+(vl.base_fee_xrp!==undefined?esc(vl.base_fee_xrp)+" LUMA":"n/a")+'</span></div><div class="ld-r"><span>Reserve</span><span>'+(vl.reserve_base_xrp!==undefined?esc(vl.reserve_base_xrp)+" LUMA + "+esc(vl.reserve_inc_xrp)+" per object":"n/a")+'</span></div>'+flat(pub,"Network feed")+flat(pst,"Status feed")+'</div></div>';
+  body.innerHTML=h;dot.className="ld-dot ok";st.textContent="Live · "+S.label+" · "+new Date().toLocaleTimeString();
+ }catch(e){var inPrev=!/github\.io|localhost|127\.0\.0\.1/.test(location.hostname);body.innerHTML='<div class="ld-err"><b>Could not read the LUMA node.</b><br>'+esc(e.message)+'<br><br>No numbers are shown rather than guessed.'+(inPrev?' <b>This looks like the Claude preview, which blocks outside connections.</b> Open the live site to see real LUMA data: <a style="color:#fff" href="https://thecreator715.github.io/Bonsaiequity/" target="_blank" rel="noopener">thecreator715.github.io/Bonsaiequity</a>.':' Check that the node is reachable and try Refresh.')+'</div>';dot.className="ld-dot bad";st.textContent="Offline"}
  busy=false}
+function flat(o,label){if(!o||typeof o!=="object")return"";var rows=[];(function w(x,p,d){if(rows.length>14)return;for(var k in x){var v=x[k];if(v&&typeof v==="object"&&!Array.isArray(v)&&d<2)w(v,p+k+".",d+1);else if(v!==null&&typeof v!=="object")rows.push([p+k,v])}})(o,"",0);return rows.slice(0,14).map(function(r){return'<div class="ld-r"><span>'+esc(r[0])+'</span><span>'+esc(typeof r[1]==="number"?fmt(r[1],6):r[1])+'</span></div>'}).join("")}
 function k(a,b,c){return'<div class="ld-k"><small>'+a+'</small><b>'+b+'</b><span>'+c+'</span></div>'}
-function card(c){var T=c.t;if(c.err)return'<div class="ld-c"><h3>'+T.n+'<em>LUMA</em></h3><div class="ld-r"><span>Status</span><span>'+esc(c.err)+'</span></div><div class="ld-r"><span>Issuer</span><span class="ld-m">'+T.l+'</span></div></div>';
- var pool=c.pool?'<div class="ld-r"><span>Pool (LUMA)</span><span>'+fmt(c.pool.lum,2)+' LUMA / '+fmt(c.pool.tok,2)+' '+esc(T.n)+'</span></div><div class="ld-r"><span>Price</span><span>'+fmt(c.pool.px,6)+' LUMA</span></div>':'<div class="ld-r"><span>Pool</span><span>No LUMA pool on ledger</span></div><div class="ld-r"><span>Price</span><span>n/a</span></div>';
- return'<div class="ld-c"><h3>'+T.n+'<em>LUMA</em></h3><div class="ld-r"><span>Issued</span><span>'+(c.supply===null?"n/a":fmt(c.supply,0))+'</span></div><div class="ld-r"><span>Holders</span><span>'+fmt(c.holders,0)+'</span></div><div class="ld-r"><span>Genesis holds</span><span>'+(c.gen===null?"n/a":fmt(c.gen,0))+'</span></div>'+pool+'<div class="ld-r"><span>Issuer</span><span class="ld-m">'+T.l+'</span></div></div>'}
+function card(c,lu){var T=c.t;if(c.err)return'<div class="ld-c"><h3>'+T.n+'<em>LUMA</em></h3><div class="ld-r"><span>Status</span><span>'+esc(c.err)+'</span></div><div class="ld-r"><span>Issuer</span><span class="ld-m">'+T.l+'</span></div></div>';
+ var pl='<div class="ld-r"><span>Pool</span><span>No pool on ledger</span></div><div class="ld-r"><span>Price</span><span>n/a</span></div>';
+ if(c.pool)pl='<div class="ld-r"><span>Pool (LUMA)</span><span>'+fmt(c.pool.lum,2)+' LUMA / '+fmt(c.pool.tok,2)+' '+esc(T.n)+'</span></div><div class="ld-r"><span>Price</span><span>'+fmt(c.pool.px,8)+' LUMA'+(lu?' · $'+fmt(c.pool.px*lu,6):'')+'</span></div>';
+ else if(c.poolUsd)pl='<div class="ld-r"><span>Pool (USD)</span><span>'+fmt(c.poolUsd.usd,2)+' USD / '+fmt(c.poolUsd.tok,2)+' '+esc(T.n)+'</span></div><div class="ld-r"><span>Price</span><span>$'+fmt(c.poolUsd.px,6)+'</span></div>';
+ return'<div class="ld-c"><h3>'+T.n+'<em>LUMA</em></h3><div class="ld-r"><span>Issued</span><span>'+(c.supply===null?"n/a":fmt(c.supply,0))+'</span></div><div class="ld-r"><span>Holders</span><span>'+fmt(c.holders,0)+'</span></div><div class="ld-r"><span>Genesis holds</span><span>'+(c.gen===null?"n/a":fmt(c.gen,0))+'</span></div>'+pl+'<div class="ld-r"><span>Currency code</span><span class="ld-m">'+esc(c.code||"n/a")+'</span></div><div class="ld-r"><span>Issuer</span><span class="ld-m">'+T.l+'</span></div></div>'}
 var timer=null;
 function open(){root.classList.add("ld-on");document.body.classList.add("ld-open");load();clearInterval(timer);timer=setInterval(function(){if(root.classList.contains("ld-on"))load()},20000)}
 function close(){root.classList.remove("ld-on");document.body.classList.remove("ld-open");clearInterval(timer)}
